@@ -32,7 +32,14 @@ Set up the database once:
 2. Copy `.env.example` to `.env.local` and fill in `SUPABASE_URL` and `SUPABASE_SECRET_KEY`.
 3. `npm run db:seed` (adds categories, the 37 products, settings and sample orders).
 
-**Next phases:** Supabase Auth (admin/cashier roles) → POS (online) → PWA.
+**Phase 4 (done): POS** at `/pos`: barcode scanning, discounts, cash/card with change, 80mm FBR-style receipts.
+
+**Phase 5 (done): PWA.** Two installable apps: the store (`public/manifest.webmanifest`) and the staff
+POS & Admin app (`public/pos.webmanifest`). `public/sw.js` caches build assets and product photos, keeps
+visited store pages available offline, and shows `public/offline.html` otherwise. Admin, POS and checkout
+are never cached.
+
+**Next:** Supabase Auth (admin/cashier roles).
 
 ## Run it
 

@@ -11,6 +11,10 @@ import { loadAdminData } from "@/lib/admin/data";
 export const metadata: Metadata = {
   title: { default: "Admin", template: "%s · Admin | Voltix" },
   robots: { index: false },
+  // Admin and POS install together as one staff app.
+  manifest: "/pos.webmanifest",
+  icons: { icon: "/icons/pos-192.png", apple: "/icons/pos-apple-180.png" },
+  appleWebApp: { capable: true, title: "Voltix POS", statusBarStyle: "black-translucent" },
 };
 
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {

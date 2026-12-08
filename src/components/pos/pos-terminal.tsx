@@ -28,6 +28,7 @@ import type { OptionValue, Product } from "@/lib/types";
 import type { Order, StoreSettings } from "@/lib/admin/types";
 import { completeSale } from "@/app/pos/actions";
 import { Receipt, printReceipt } from "@/components/admin/receipt";
+import { InstallButton, OfflineBar, useOnline } from "@/components/pwa/pwa";
 
 type Line = { key: string; product: Product; option?: OptionValue; qty: number };
 
@@ -56,6 +57,7 @@ const getClock = () => clockFmt.format(Date.now()).replace(",", " ·");
 export function PosTerminal({ products, settings, today }: { products: Product[]; settings: StoreSettings; today: { count: number; total: number } }) {
   const cashier = useSyncExternalStore(subscribeCashier, () => localStorage.getItem(CASHIER_KEY) || "Cashier 1", () => "Cashier 1");
   const clock = useSyncExternalStore(subscribeClock, getClock, () => "");
+  const online = useOnline();
 
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
@@ -94,7 +96,7 @@ export function PosTerminal({ products, settings, today }: { products: Product[]
   const cash = tendered === "" ? total : Number(tendered) || 0;
   const change = cash - total;
   const items = lines.reduce((n, l) => n + l.qty, 0);
-  const canCharge = lines.length > 0 && !pending && (payment === "card" || cash >= total);
+  const canCharge = online && lines.length > 0 && !pending && (payment === "card" || cash >= total);
 
   const quickCash = useMemo(() => {
     const out = new Set<number>();
@@ -211,6 +213,7 @@ export function PosTerminal({ products, settings, today }: { products: Product[]
           {settings.posId && <span>Terminal {settings.posId}</span>}
         </div>
         <div className="ml-auto flex items-center gap-2">
+          <InstallButton label="Install POS" className="flex h-8 items-center gap-1.5 rounded-full bg-lime px-3 text-xs font-bold text-ink max-sm:hidden" />
           <span className="text-xs tabular-nums text-white/60 max-md:hidden">{clock}</span>
           <label className="flex items-center gap-1.5 rounded-full bg-white/10 py-1 pl-2.5 pr-1 text-xs">
             <UserRound className="h-3.5 w-3.5 text-white/60" />
@@ -233,6 +236,7 @@ export function PosTerminal({ products, settings, today }: { products: Product[]
           </button>
         </div>
       </header>
+      <OfflineBar message="No internet connection. Sales can't be completed until you're back online." />
 
       <div className="flex min-h-0 flex-1">
         {/* Catalogue */}
