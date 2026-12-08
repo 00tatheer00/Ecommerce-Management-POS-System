@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ImagePlus, X } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { ImageUploader } from "./image-uploader";
 import { useAdmin } from "./admin-data";
 import { categories } from "@/lib/data";
 import type { Product } from "@/lib/types";
@@ -38,7 +38,6 @@ export function ProductForm({ id }: { id?: string }) {
   const existing = useAdmin((s) => (id ? s.products.find((p) => p.id === id) : undefined));
   const save = useAdmin((s) => s.saveProduct);
   const [p, setP] = useState<Product>(existing ?? empty);
-  const [imageUrl, setImageUrl] = useState("");
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saving, startSaving] = useTransition();
@@ -106,23 +105,9 @@ export function ProductForm({ id }: { id?: string }) {
           </Card>
 
           <Card>
-            <CardHeader title="Images" subtitle="Paste an image path or URL. Direct uploads to Supabase Storage come next." />
+            <CardHeader title="Images" subtitle="Saved to Supabase Storage" />
             <div className="p-5 md:p-6">
-              <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
-                {p.images.map((src) => (
-                  <li key={src} className="relative aspect-square rounded-xl bg-surface">
-                    <Image src={src} alt="" fill sizes="120px" className="object-contain p-2" unoptimized={src.startsWith("http")} />
-                    <button type="button" onClick={() => set("images", p.images.filter((i) => i !== src))} className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-white shadow" aria-label="Remove image">
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                  </li>
-                ))}
-                <li className="grid aspect-square place-items-center rounded-xl border-2 border-dashed border-line text-muted"><ImagePlus className="h-6 w-6" /></li>
-              </ul>
-              <div className="mt-4 flex gap-2">
-                <input className="field h-10 text-sm" value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} placeholder="/products/iphone-13-pro/1.webp" aria-label="Image path" />
-                <button type="button" className="btn btn-outline h-10 px-4 text-sm" onClick={() => { if (imageUrl.trim()) { set("images", [...p.images, imageUrl.trim()]); setImageUrl(""); } }}>Add</button>
-              </div>
+              <ImageUploader images={p.images} onChange={(images) => set("images", images)} />
             </div>
           </Card>
 

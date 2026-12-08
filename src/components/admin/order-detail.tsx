@@ -2,16 +2,28 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Check, Mail, MapPin, Phone, Printer } from "lucide-react";
+import { useRef, useTransition } from "react";
+import { ArrowLeft, Check, Loader2, Mail, MapPin, Phone, Printer, StickyNote, UserRound } from "lucide-react";
 import clsx from "clsx";
 import { useAdmin } from "./admin-data";
 import { formatDateTime, formatPrice, onlineFlow, statusMeta } from "@/lib/admin/format";
 import { Card, CardHeader, ChannelBadge, StatusBadge } from "./ui";
+import { Receipt, printReceipt } from "./receipt";
+import type { OrderStatus } from "@/lib/admin/types";
 
 export function OrderDetail({ id }: { id: string }) {
   const order = useAdmin((s) => s.orders.find((o) => o.id === id));
   const customers = useAdmin((s) => s.customers);
-  const setStatus = useAdmin((s) => s.setOrderStatus);
+  const saveStatus = useAdmin((s) => s.setOrderStatus);
+  const settings = useAdmin((s) => s.settings);
+  const [saving, startSaving] = useTransition();
+  const receipt = useRef<HTMLDivElement>(null);
+  const setStatus = (orderId: string, status: OrderStatus) => {
+    if (status === "cancelled" && !confirm("Cancel this order? Its items go back into stock.")) return;
+    startSaving(async () => {
+      await saveStatus(orderId, status);
+    });
+  };
 
   if (!order) {
     return (
@@ -37,12 +49,13 @@ export function OrderDetail({ id }: { id: string }) {
           <span className="text-sm text-muted">{formatDateTime(order.createdAt)}</span>
         </div>
         <div className="flex gap-2">
-          <button type="button" onClick={() => window.print()} className="btn btn-outline h-10 px-4 text-sm"><Printer className="h-4 w-4" /> Print</button>
+          {saving && <span className="flex items-center gap-1.5 self-center text-sm text-muted"><Loader2 className="h-4 w-4 animate-spin" /> Saving…</span>}
+          <button type="button" onClick={() => printReceipt(receipt.current)} className="btn btn-outline h-10 px-4 text-sm"><Printer className="h-4 w-4" /> Print receipt</button>
           {order.status !== "cancelled" && order.status !== "delivered" && order.status !== "completed" && (
-            <button type="button" onClick={() => setStatus(order.id, "cancelled")} className="btn h-10 border border-sale/30 px-4 text-sm text-sale hover:bg-sale/5">Cancel order</button>
+            <button type="button" disabled={saving} onClick={() => setStatus(order.id, "cancelled")} className="btn h-10 border border-sale/30 px-4 text-sm text-sale hover:bg-sale/5">Cancel order</button>
           )}
           {next && (
-            <button type="button" onClick={() => setStatus(order.id, next)} className="btn btn-dark h-10 px-4 text-sm">
+            <button type="button" disabled={saving} onClick={() => setStatus(order.id, next)} className="btn btn-dark h-10 px-4 text-sm disabled:opacity-60">
               Mark as {statusMeta[next].label.toLowerCase()}
             </button>
           )}
@@ -87,9 +100,13 @@ export function OrderDetail({ id }: { id: string }) {
             </ul>
             <dl className="space-y-2 border-t border-line p-5 text-sm md:p-6">
               <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd className="tabular-nums">{formatPrice(order.subtotal)}</dd></div>
+              {order.discount > 0 && <div className="flex justify-between text-emerald-700"><dt>Discount</dt><dd className="tabular-nums">−{formatPrice(order.discount)}</dd></div>}
               <div className="flex justify-between"><dt className="text-muted">Shipping</dt><dd className="tabular-nums">{order.shipping ? formatPrice(order.shipping) : "Free"}</dd></div>
               <div className="flex justify-between pt-2 text-base font-bold"><dt>Total</dt><dd className="tabular-nums">{formatPrice(order.total)}</dd></div>
               <div className="flex justify-between text-muted"><dt>Payment</dt><dd className="font-semibold uppercase">{order.payment === "cod" ? "Cash on Delivery" : order.payment}</dd></div>
+              {order.tendered != null && <div className="flex justify-between text-muted"><dt>Cash received</dt><dd className="tabular-nums">{formatPrice(order.tendered)}</dd></div>}
+              {order.changeDue != null && <div className="flex justify-between text-muted"><dt>Change given</dt><dd className="tabular-nums">{formatPrice(order.changeDue)}</dd></div>}
+              {order.cashier && <div className="flex justify-between text-muted"><dt>Cashier</dt><dd>{order.cashier}</dd></div>}
             </dl>
           </Card>
         </div>
@@ -107,11 +124,22 @@ export function OrderDetail({ id }: { id: string }) {
                   <p className="flex items-center gap-2 text-muted"><Mail className="h-4 w-4" /> {customer.email}</p>
                   <p className="flex items-center gap-2 text-muted"><Phone className="h-4 w-4" /> {customer.phone}</p>
                 </>
+              ) : order.customerName || order.customerPhone ? (
+                <>
+                  <p className="flex items-center gap-2 font-semibold"><UserRound className="h-4 w-4" /> {order.customerName ?? "Customer"}</p>
+                  {order.customerPhone && <p className="flex items-center gap-2 text-muted"><Phone className="h-4 w-4" /> {order.customerPhone}</p>}
+                </>
               ) : (
                 <p className="text-muted">Walk-in customer (POS sale)</p>
               )}
             </div>
           </Card>
+          {order.note && (
+            <Card>
+              <CardHeader title="Note" />
+              <p className="flex gap-2 p-5 text-sm text-muted md:p-6"><StickyNote className="h-4 w-4 shrink-0" /> {order.note}</p>
+            </Card>
+          )}
           {order.address && (
             <Card>
               <CardHeader title="Delivery address" />
@@ -123,6 +151,7 @@ export function OrderDetail({ id }: { id: string }) {
             <div className="p-5 md:p-6">
               <select
                 value={order.status}
+                disabled={saving}
                 onChange={(e) => setStatus(order.id, e.target.value as typeof order.status)}
                 className="field h-11 text-sm"
                 aria-label="Order status"
@@ -134,6 +163,10 @@ export function OrderDetail({ id }: { id: string }) {
             </div>
           </Card>
         </div>
+      </div>
+      {/* Off-screen copy of the 80mm receipt, used by "Print receipt". */}
+      <div aria-hidden className="pointer-events-none fixed -left-[9999px] top-0">
+        <Receipt ref={receipt} order={order} settings={settings} customer={customer} />
       </div>
     </>
   );

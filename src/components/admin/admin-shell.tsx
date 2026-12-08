@@ -55,7 +55,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <div className="mt-auto space-y-2 p-4">
           <div className="rounded-2xl bg-white/[0.06] p-4 text-sm">
             <p className="flex items-center gap-2 font-semibold"><Store className="h-4 w-4 text-lime" /> POS terminal</p>
-            <p className="mt-1 text-xs text-white/50">In-store selling arrives in the POS phase.</p>
+            <p className="mt-1 text-xs text-white/50">Sell in store, scan barcodes, print receipts.</p>
+            <Link href="/pos" className="btn btn-lime mt-3 h-9 w-full text-xs">Open POS</Link>
           </div>
           <Link href="/" className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm text-white/70 hover:bg-white/5 hover:text-white">
             View store <ExternalLink className="h-4 w-4" />
@@ -71,6 +72,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </button>
           <p className="text-sm text-muted max-sm:hidden">Voltix Store · Admin</p>
           <div className="ml-auto flex items-center gap-3">
+            <Link href="/pos" className="btn btn-lime h-9 px-4 text-sm"><Store className="h-4 w-4" /> POS</Link>
             <Link href="/admin/products/new" className="btn btn-dark h-9 px-4 text-sm max-sm:hidden">+ Add product</Link>
             <span className="grid h-9 w-9 place-items-center rounded-full bg-accent text-sm font-bold text-white" title="Store owner">VA</span>
             <form action={logout}>

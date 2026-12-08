@@ -82,8 +82,15 @@ export type OrderRow = {
   customer_id: string | null;
   address: string | null;
   subtotal: number;
+  discount?: number;
   shipping: number;
   total: number;
+  tendered?: number | null;
+  change_due?: number | null;
+  cashier?: string | null;
+  customer_name?: string | null;
+  customer_phone?: string | null;
+  note?: string | null;
   order_items: { product_id: string | null; title: string; image: string; option: string | null; price: number; quantity: number }[];
 };
 
@@ -105,8 +112,15 @@ export const toOrder = (r: OrderRow): Order => ({
     quantity: i.quantity,
   })),
   subtotal: r.subtotal,
+  discount: r.discount ?? 0,
   shipping: r.shipping,
   total: r.total,
+  ...(r.tendered != null && { tendered: r.tendered }),
+  ...(r.change_due != null && { changeDue: r.change_due }),
+  ...(r.cashier && { cashier: r.cashier }),
+  ...(r.customer_name && { customerName: r.customer_name }),
+  ...(r.customer_phone && { customerPhone: r.customer_phone }),
+  ...(r.note && { note: r.note }),
 });
 
 export type CustomerRow = Customer;
@@ -120,4 +134,9 @@ export const defaultSettings: StoreSettings = {
   expressFee: 600,
   freeShippingThreshold: 10000,
   lowStockThreshold: 5,
+  ntn: "",
+  strn: "",
+  posId: "",
+  taxRate: 18,
+  receiptFooter: "Thank you for shopping at Voltix! Exchange within 7 days with receipt.",
 };

@@ -61,7 +61,19 @@ export async function adjustStock(id: string, delta: number) {
 
 export async function setOrderStatus(id: string, status: OrderStatus) {
   if (!statuses.includes(status)) return { error: "Invalid status." };
-  return run(() => db(`orders?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: { status } }));
+  // set_order_status puts stock back when an order is cancelled (and takes it out again if reopened).
+  return run(
+    async () => {
+      try {
+        await db("rpc/set_order_status", { method: "POST", body: { p_order_id: id, p_status: status } });
+      } catch (error) {
+        // Before migration 0003 the function doesn't exist yet: fall back to a plain update.
+        if (!/set_order_status|PGRST202|Could not find the function/i.test((error as Error).message)) throw error;
+        await db(`orders?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: { status } });
+      }
+    },
+    { catalog: true },
+  );
 }
 
 export async function saveSettings(settings: StoreSettings) {

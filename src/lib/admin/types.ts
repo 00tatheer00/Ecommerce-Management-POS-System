@@ -30,8 +30,17 @@ export type Order = {
   address?: string;
   items: OrderItem[];
   subtotal: number;
+  discount: number;
   shipping: number;
   total: number;
+  /** POS cash sales: amount handed over and change returned. */
+  tendered?: number;
+  changeDue?: number;
+  cashier?: string;
+  /** Name/phone typed at the POS for customers without an account. */
+  customerName?: string;
+  customerPhone?: string;
+  note?: string;
 };
 
 export type StoreSettings = {
@@ -43,4 +52,11 @@ export type StoreSettings = {
   expressFee: number;
   freeShippingThreshold: number;
   lowStockThreshold: number;
+  /** Receipt / tax details (FBR-style receipt). */
+  ntn: string;
+  strn: string;
+  posId: string;
+  /** Sales tax %, included in prices. */
+  taxRate: number;
+  receiptFooter: string;
 };

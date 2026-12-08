@@ -78,6 +78,7 @@ function generateOrders(): Order[] {
         address: pos || !customer ? undefined : `${Math.floor(rand() * 200) + 1}, ${pick(streets)}, ${customer.city}`,
         items,
         subtotal,
+        discount: 0,
         shipping,
         total: subtotal + shipping,
       });

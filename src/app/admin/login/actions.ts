@@ -22,7 +22,7 @@ export async function login(_prev: { error?: string } | undefined, formData: For
   });
 
   const next = String(formData.get("next") ?? "");
-  redirect(next.startsWith("/admin") && !next.startsWith("/admin/login") ? next : "/admin");
+  redirect((next.startsWith("/admin") && !next.startsWith("/admin/login")) || next === "/pos" ? next : "/admin");
 }
 
 export async function logout() {

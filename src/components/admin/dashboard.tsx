@@ -108,7 +108,7 @@ export function Dashboard() {
                       <Link href={`/admin/orders/${o.id}`} className="font-semibold hover:text-accent">{o.number}</Link>
                       <p className="text-xs text-muted">{formatDateTime(o.createdAt)}</p>
                     </td>
-                    <td className="px-3 py-3">{customers.find((c) => c.id === o.customerId)?.name ?? <span className="text-muted">Walk-in</span>}</td>
+                    <td className="px-3 py-3">{customers.find((c) => c.id === o.customerId)?.name ?? o.customerName ?? <span className="text-muted">Walk-in</span>}</td>
                     <td className="px-3 py-3"><ChannelBadge channel={o.channel} /></td>
                     <td className="px-3 py-3"><StatusBadge status={o.status} /></td>
                     <td className="px-6 py-3 text-right font-semibold tabular-nums">{formatPrice(o.total)}</td>

@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import clsx from "clsx";
 import { useAdmin } from "./admin-data";
 import { formatDateTime, formatPrice } from "@/lib/admin/format";
-import type { OrderStatus } from "@/lib/admin/types";
+import type { Order, OrderStatus } from "@/lib/admin/types";
 import { Card, ChannelBadge, PageHeader, StatusBadge } from "./ui";
 
 const tabs: { value: OrderStatus | "all"; label: string }[] = [
@@ -31,16 +31,16 @@ export function OrdersList() {
   const [q, setQ] = useState("");
   const [page, setPage] = useState(0);
 
-  const name = (id: string | null) => customers.find((c) => c.id === id)?.name ?? "Walk-in customer";
+  const name = (o: Order) => customers.find((c) => c.id === o.customerId)?.name ?? o.customerName ?? "Walk-in customer";
 
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase();
-    const nameOf = (id: string | null) => customers.find((c) => c.id === id)?.name ?? "Walk-in customer";
+    const nameOf = (o: Order) => `${customers.find((c) => c.id === o.customerId)?.name ?? o.customerName ?? "Walk-in"} ${o.customerPhone ?? ""}`;
     return orders.filter(
       (o) =>
         (status === "all" || o.status === status) &&
         (channel === "all" || o.channel === channel) &&
-        (!term || o.number.toLowerCase().includes(term) || nameOf(o.customerId).toLowerCase().includes(term)),
+        (!term || o.number.toLowerCase().includes(term) || nameOf(o).toLowerCase().includes(term)),
     );
   }, [orders, customers, status, channel, q]);
 
@@ -100,7 +100,7 @@ export function OrdersList() {
                 <tr key={o.id} className="group cursor-pointer hover:bg-surface/60">
                   <td className="px-5 py-3"><Link href={`/admin/orders/${o.id}`} className="font-semibold group-hover:text-accent">{o.number}</Link></td>
                   <td className="px-3 py-3 text-muted">{formatDateTime(o.createdAt)}</td>
-                  <td className="px-3 py-3">{name(o.customerId)}</td>
+                  <td className="px-3 py-3">{name(o)}</td>
                   <td className="px-3 py-3"><ChannelBadge channel={o.channel} /></td>
                   <td className="px-3 py-3 uppercase text-xs font-semibold text-muted">{o.payment}</td>
                   <td className="px-3 py-3"><StatusBadge status={o.status} /></td>

@@ -72,6 +72,16 @@ function SettingsFields({ stored }: { stored: StoreSettings }) {
           </div>
         </Card>
         <Card>
+          <CardHeader title="Receipt & tax (FBR)" subtitle="Printed on 80mm POS receipts. Prices are treated as tax-inclusive." />
+          <div className="grid gap-4 p-5 sm:grid-cols-2 md:p-6">
+            {field("ntn", "NTN")}
+            {field("strn", "STRN (sales tax reg. no.)")}
+            {field("posId", "FBR POS ID")}
+            {field("taxRate", "Sales tax %", "number")}
+            <div className="sm:col-span-2">{field("receiptFooter", "Receipt footer message")}</div>
+          </div>
+        </Card>
+        <Card>
           <CardHeader title="Inventory alerts" />
           <div className="grid gap-4 p-5 sm:grid-cols-3 md:p-6">{field("lowStockThreshold", "Low stock at or below", "number")}</div>
         </Card>
