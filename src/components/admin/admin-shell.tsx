@@ -6,6 +6,7 @@ import { Suspense, useEffect, useState } from "react";
 import {
   Boxes,
   ExternalLink,
+  LogOut,
   LayoutDashboard,
   Menu,
   Package,
@@ -17,6 +18,7 @@ import {
 } from "lucide-react";
 import clsx from "clsx";
 import { useAdmin } from "@/store/admin";
+import { logout } from "@/app/admin/login/actions";
 import { Logo } from "@/components/layout/logo";
 
 const nav = [
@@ -76,6 +78,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <div className="ml-auto flex items-center gap-3">
             <Link href="/admin/products/new" className="btn btn-dark h-9 px-4 text-sm max-sm:hidden">+ Add product</Link>
             <span className="grid h-9 w-9 place-items-center rounded-full bg-accent text-sm font-bold text-white" title="Store owner">VA</span>
+            <form action={logout}>
+              <button type="submit" className="icon-btn h-9 w-9" aria-label="Sign out" title="Sign out"><LogOut className="h-4 w-4" /></button>
+            </form>
           </div>
         </header>
         <main className="p-4 md:p-8">{children}</main>
