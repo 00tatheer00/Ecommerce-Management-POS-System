@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getCollection, getRelated } from "@/lib/data";
 import { getProduct, getProducts } from "@/lib/catalog";
@@ -18,7 +19,17 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   return product ? { title: product.title, description: product.description } : {};
 }
 
-export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
+// Products added in the admin after the build aren't in generateStaticParams, so they render per request.
+// Suspense lets those stream in; products known at build time are still fully prerendered.
+export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
+  return (
+    <Suspense fallback={<div className="container-page mt-14 h-[560px] animate-pulse rounded-[28px] bg-surface" />}>
+      <ProductContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductContent({ params }: { params: PageProps<"/products/[slug]">["params"] }) {
   const { slug } = await params;
   const product = await getProduct(slug);
   if (!product) notFound();
