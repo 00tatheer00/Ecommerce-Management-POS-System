@@ -13,7 +13,15 @@ A full-stack e-commerce store, admin dashboard and POS system built with **Next.
 - Checkout: Cash on Delivery only, order confirmation
 - Search, login/register (UI only), About, Contact + FAQ, 404
 
-**Next phases:** Supabase (schema, auth, products, orders) → admin dashboard → POS (online) → PWA.
+**Phase 2 (done): admin panel** at `/admin` (UI with sample data, saved in the browser):
+
+- Dashboard: revenue, orders, average order value, customers (7 / 30 days vs previous period), daily revenue chart (online vs POS), sales by channel and category, recent orders, top products, low stock
+- Orders: status tabs, search, channel filter, pagination; order page with status steps, items, customer and address
+- Products: list with search and filters, add / edit / delete, images, pricing, stock, SKU, barcode, labels
+- Inventory: stock adjust (+/−) shared by online store and POS
+- Customers and store settings
+
+**Next phases:** Supabase (schema, auth, real data) → POS (online) → PWA.
 
 ## Run it
 
@@ -30,6 +38,7 @@ Open http://localhost:3000.
 src/
   app/
     (store)/      storefront pages (shared header, footer, cart drawer)
+    admin/        admin panel
     checkout/     distraction-free checkout layout
   components/     layout, home, product, collection, cart, checkout, ui
   lib/            types, mock data, price formatting

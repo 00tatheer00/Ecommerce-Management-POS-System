@@ -77,7 +77,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-xs text-white/50 md:flex-row">
-          <p>© 2026 Voltix. A practice project, not a real store.</p>
+          <p>© 2026 Voltix. A practice project, not a real store. · <Link href="/admin" className="hover:text-white">Admin</Link></p>
           <ul className="flex flex-wrap items-center justify-center gap-5">
             <li className="flex items-center gap-1.5"><Banknote className="h-4 w-4" /> Cash on Delivery</li>
             <li className="flex items-center gap-1.5"><Truck className="h-4 w-4" /> Nationwide delivery</li>
