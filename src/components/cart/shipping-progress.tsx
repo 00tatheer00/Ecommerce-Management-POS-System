@@ -18,7 +18,7 @@ export function ShippingProgress({ subtotal }: { subtotal: number }) {
           </span>
         )}
       </p>
-      <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-neutral-200">
+      <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-line">
         <div className="h-full rounded-full bg-accent transition-[width] duration-500" style={{ width: `${pct}%` }} />
       </div>
     </div>

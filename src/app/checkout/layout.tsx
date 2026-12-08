@@ -5,10 +5,10 @@ import { Lock } from "lucide-react";
 export default function CheckoutLayout({ children }: LayoutProps<"/checkout">) {
   return (
     <>
-      <header className="border-b border-neutral-200">
+      <header className="border-b border-line">
         <div className="container-page flex h-20 items-center justify-between">
           <Logo />
-          <span className="flex items-center gap-2 text-sm text-neutral-500">
+          <span className="flex items-center gap-2 text-sm text-muted">
             <Lock className="h-4 w-4" /> Secure checkout
           </span>
         </div>

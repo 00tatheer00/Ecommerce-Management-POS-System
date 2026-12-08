@@ -4,12 +4,12 @@ A full-stack e-commerce store, admin dashboard and POS system built with **Next.
 
 ## Status
 
-**Phase 1 (done): storefront frontend.** Mock data in `src/lib/data.ts`, cart saved in localStorage.
+**Phase 1 (done): storefront frontend.** 37 real electronics products (phones, laptops, tablets, audio, accessories) from the free [DummyJSON](https://dummyjson.com) dataset, with all 100 product photos saved in `public/products/`. Catalog in `src/lib/catalog.json`, cart and wishlist saved in localStorage.
 
 - Home: hero, category tiles, trending tabs, deal-of-the-week countdown, reviews, newsletter
 - Collections (`/collections/[slug]`): category and smart collections, filters (price, brand, stock), sorting
 - Product page: color/option variants, gallery, quantity, add to cart / buy now, specs, reviews summary
-- Cart drawer + cart page, free-delivery progress bar
+- Cart drawer + cart page, free-delivery progress bar, wishlist
 - Checkout: Cash on Delivery only, order confirmation
 - Search, login/register (UI only), About, Contact + FAQ, 404
 
@@ -36,4 +36,4 @@ src/
   store/cart.ts   Zustand cart (persisted)
 ```
 
-Product images are placeholder art (`ProductArt`); they become real photos once images live in Supabase Storage.
+Product photos move to Supabase Storage in the next phase.

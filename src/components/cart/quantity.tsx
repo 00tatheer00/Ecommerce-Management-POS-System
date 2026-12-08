@@ -16,7 +16,7 @@ export function Quantity({
 }) {
   const h = size === "sm" ? "h-9" : "h-12";
   return (
-    <div className={clsx("inline-flex items-center rounded-full border border-neutral-300", h)}>
+    <div className={clsx("inline-flex items-center rounded-full border border-line bg-white", h)}>
       <button
         type="button"
         className={clsx("grid place-items-center text-neutral-600 hover:text-ink disabled:opacity-30", size === "sm" ? "w-8" : "w-11")}

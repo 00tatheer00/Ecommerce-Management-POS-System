@@ -19,7 +19,7 @@ export default function ContactPage() {
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_380px]">
         <ContactForm />
-        <ul className="space-y-6 rounded-2xl bg-neutral-50 p-8 text-sm">
+        <ul className="space-y-6 rounded-2xl bg-surface p-8 text-sm">
           <li className="flex gap-4"><MapPin className="h-5 w-5 shrink-0 text-accent" /><span><strong className="block">Visit the store</strong>Main Boulevard, Lahore</span></li>
           <li className="flex gap-4"><Phone className="h-5 w-5 shrink-0 text-accent" /><span><strong className="block">Call or WhatsApp</strong>0300 0000000</span></li>
           <li className="flex gap-4"><Mail className="h-5 w-5 shrink-0 text-accent" /><span><strong className="block">Email</strong>hello@voltix.example</span></li>
@@ -29,7 +29,7 @@ export default function ContactPage() {
 
       <section id="faq" className="mt-24 max-w-3xl scroll-mt-28">
         <h2 className="section-title">Frequently asked questions</h2>
-        <div className="mt-8 divide-y divide-neutral-200 border-y border-neutral-200">
+        <div className="mt-8 divide-y divide-line border-y border-line">
           {faqs.map((f) => (
             <details key={f.id} id={f.id} className="group scroll-mt-28">
               <summary className="flex cursor-pointer list-none items-center justify-between py-5 font-medium [&::-webkit-details-marker]:hidden">

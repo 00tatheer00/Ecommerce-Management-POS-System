@@ -1,31 +1,13 @@
-export type IconKey =
-  | "phone"
-  | "headphones"
-  | "earbuds"
-  | "speaker"
-  | "watch"
-  | "laptop"
-  | "tablet"
-  | "gamepad"
-  | "camera"
-  | "drone"
-  | "keyboard"
-  | "mouse"
-  | "charger"
-  | "cable"
-  | "monitor"
-  | "router"
-  | "tv";
-
-export type ColorOption = { name: string; hex: string };
-
 export type Category = {
   slug: string;
   title: string;
   description: string;
-  icon: IconKey;
-  tint: string; // background tint for tiles
+  /** Product photo used for the category tile. */
+  image: string;
+  tint: string;
 };
+
+export type OptionValue = { label: string; priceDelta: number };
 
 export type Product = {
   id: string;
@@ -39,23 +21,24 @@ export type Product = {
   rating: number;
   reviewCount: number;
   stock: number;
-  icon: IconKey;
-  colors: ColorOption[];
-  options?: { name: string; values: string[] };
-  short: string;
+  sku: string;
+  barcode: string;
+  images: string[];
   description: string;
-  features: string[];
-  specs: Record<string, string>;
+  warranty: string;
+  returnPolicy: string;
+  weight: number;
+  dimensions: { width: number; height: number; depth: number };
+  options?: { name: string; values: OptionValue[] };
   tags: ("featured" | "new" | "bestseller")[];
 };
 
 export type CartItem = {
-  key: string; // productId + variant
+  key: string; // productId + option
   productId: string;
   slug: string;
   title: string;
-  icon: IconKey;
-  color: ColorOption;
+  image: string;
   option?: string;
   price: number;
   quantity: number;

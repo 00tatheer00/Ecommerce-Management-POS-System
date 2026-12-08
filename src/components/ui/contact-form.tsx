@@ -8,7 +8,7 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="flex items-center gap-3 rounded-2xl border border-neutral-200 p-8">
+      <div className="flex items-center gap-3 rounded-2xl border border-line p-8">
         <CircleCheck className="h-6 w-6 text-emerald-500" /> Thanks! We&apos;ll get back to you soon.
       </div>
     );

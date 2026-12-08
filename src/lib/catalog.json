@@ -1,0 +1,1469 @@
+[
+ {
+  "id": "123",
+  "slug": "iphone-13-pro",
+  "title": "iPhone 13 Pro",
+  "brand": "Apple",
+  "category": "smartphones",
+  "price": 307999,
+  "rating": 4.6,
+  "reviewCount": 191,
+  "stock": 56,
+  "sku": "SMA-APP-IPH-123",
+  "barcode": "4998438802308",
+  "images": [
+   "/products/iphone-13-pro/1.webp",
+   "/products/iphone-13-pro/2.webp",
+   "/products/iphone-13-pro/3.webp"
+  ],
+  "description": "The iPhone 13 Pro is a cutting-edge smartphone with a powerful camera system, high-performance chip, and stunning display. It offers advanced features for users who demand top-notch technology.",
+  "warranty": "3 year warranty",
+  "returnPolicy": "7 days return policy",
+  "weight": 8,
+  "dimensions": {
+   "width": 12.63,
+   "height": 5.28,
+   "depth": 14.29
+  },
+  "tags": [
+   "featured",
+   "bestseller"
+  ],
+  "compareAtPrice": 339999,
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "124",
+  "slug": "iphone-x",
+  "title": "iPhone X",
+  "brand": "Apple",
+  "category": "smartphones",
+  "price": 251999,
+  "rating": 4.2,
+  "reviewCount": 228,
+  "stock": 37,
+  "sku": "SMA-APP-IPH-124",
+  "barcode": "3034949322264",
+  "images": [
+   "/products/iphone-x/1.webp",
+   "/products/iphone-x/2.webp",
+   "/products/iphone-x/3.webp"
+  ],
+  "description": "The iPhone X is a flagship smartphone featuring a bezel-less OLED display, facial recognition technology (Face ID), and impressive performance. It represents a milestone in iPhone design and innovation.",
+  "warranty": "3 months warranty",
+  "returnPolicy": "7 days return policy",
+  "weight": 1,
+  "dimensions": {
+   "width": 21.88,
+   "height": 24.19,
+   "depth": 14.19
+  },
+  "tags": [],
+  "compareAtPrice": 313499,
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "133",
+  "slug": "samsung-galaxy-s10",
+  "title": "Samsung Galaxy S10",
+  "brand": "Samsung",
+  "category": "smartphones",
+  "price": 195999,
+  "rating": 4.4,
+  "reviewCount": 161,
+  "stock": 19,
+  "sku": "SMA-SAM-SAM-133",
+  "barcode": "4676898229465",
+  "images": [
+   "/products/samsung-galaxy-s10/1.webp",
+   "/products/samsung-galaxy-s10/2.webp",
+   "/products/samsung-galaxy-s10/3.webp"
+  ],
+  "description": "The Samsung Galaxy S10 is a flagship device featuring a dynamic AMOLED display, versatile camera system, and powerful performance. It represents innovation and excellence in smartphone technology.",
+  "warranty": "No warranty",
+  "returnPolicy": "30 days return policy",
+  "weight": 9,
+  "dimensions": {
+   "width": 27.41,
+   "height": 15.26,
+   "depth": 27.02
+  },
+  "tags": [
+   "bestseller"
+  ],
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "132",
+  "slug": "samsung-galaxy-s8",
+  "title": "Samsung Galaxy S8",
+  "brand": "Samsung",
+  "category": "smartphones",
+  "price": 139999,
+  "rating": 4.7,
+  "reviewCount": 124,
+  "stock": 0,
+  "sku": "SMA-SAM-SAM-132",
+  "barcode": "5995499013336",
+  "images": [
+   "/products/samsung-galaxy-s8/1.webp",
+   "/products/samsung-galaxy-s8/2.webp",
+   "/products/samsung-galaxy-s8/3.webp"
+  ],
+  "description": "The Samsung Galaxy S8 is a premium smartphone with an Infinity Display, offering a stunning visual experience. It boasts advanced camera capabilities and cutting-edge technology.",
+  "warranty": "2 year warranty",
+  "returnPolicy": "No return policy",
+  "weight": 6,
+  "dimensions": {
+   "width": 23.05,
+   "height": 26.88,
+   "depth": 15.73
+  },
+  "tags": [],
+  "compareAtPrice": 173999,
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "136",
+  "slug": "vivo-x21",
+  "title": "Vivo X21",
+  "brand": "Vivo",
+  "category": "smartphones",
+  "price": 139999,
+  "rating": 4.7,
+  "reviewCount": 272,
+  "stock": 7,
+  "sku": "SMA-VIV-VIV-136",
+  "barcode": "9944308291810",
+  "images": [
+   "/products/vivo-x21/1.webp",
+   "/products/vivo-x21/2.webp",
+   "/products/vivo-x21/3.webp"
+  ],
+  "description": "The Vivo X21 is a premium smartphone with a focus on cutting-edge technology. It features an in-display fingerprint sensor, a high-resolution display, and advanced camera capabilities.",
+  "warranty": "1 year warranty",
+  "returnPolicy": "60 days return policy",
+  "weight": 10,
+  "dimensions": {
+   "width": 22.49,
+   "height": 21.62,
+   "depth": 27.88
+  },
+  "tags": [
+   "new"
+  ],
+  "compareAtPrice": 169499,
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "126",
+  "slug": "oppo-f19-pro-plus",
+  "title": "Oppo F19 Pro Plus",
+  "brand": "Oppo",
+  "category": "smartphones",
+  "price": 111999,
+  "rating": 4.5,
+  "reviewCount": 302,
+  "stock": 78,
+  "sku": "SMA-OPP-OPP-126",
+  "barcode": "8576893968169",
+  "images": [
+   "/products/oppo-f19-pro-plus/1.webp",
+   "/products/oppo-f19-pro-plus/2.webp",
+   "/products/oppo-f19-pro-plus/3.webp"
+  ],
+  "description": "The Oppo F19 Pro Plus is a feature-rich smartphone with a focus on camera capabilities. It boasts advanced photography features and a powerful performance for a premium user experience.",
+  "warranty": "3 year warranty",
+  "returnPolicy": "90 days return policy",
+  "weight": 6,
+  "dimensions": {
+   "width": 6.78,
+   "height": 25.17,
+   "depth": 8.4
+  },
+  "tags": [
+   "bestseller"
+  ],
+  "compareAtPrice": 137499,
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "130",
+  "slug": "realme-xt",
+  "title": "Realme XT",
+  "brand": "Realme",
+  "category": "smartphones",
+  "price": 97999,
+  "rating": 4.8,
+  "reviewCount": 50,
+  "stock": 80,
+  "sku": "SMA-REA-REA-130",
+  "barcode": "6151817227632",
+  "images": [
+   "/products/realme-xt/1.webp",
+   "/products/realme-xt/2.webp",
+   "/products/realme-xt/3.webp"
+  ],
+  "description": "The Realme XT is a feature-rich smartphone with a focus on camera technology. It comes equipped with advanced camera sensors, delivering high-quality photos and videos for photography enthusiasts.",
+  "warranty": "3 year warranty",
+  "returnPolicy": "60 days return policy",
+  "weight": 3,
+  "dimensions": {
+   "width": 24.98,
+   "height": 26.73,
+   "depth": 6.5
+  },
+  "tags": [],
+  "compareAtPrice": 110499,
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "122",
+  "slug": "iphone-6",
+  "title": "iPhone 6",
+  "brand": "Apple",
+  "category": "smartphones",
+  "price": 83999,
+  "rating": 4.5,
+  "reviewCount": 154,
+  "stock": 60,
+  "sku": "SMA-APP-IPH-122",
+  "barcode": "9922357685013",
+  "images": [
+   "/products/iphone-6/1.webp",
+   "/products/iphone-6/2.webp",
+   "/products/iphone-6/3.webp"
+  ],
+  "description": "The iPhone 6 is a stylish and capable smartphone with a larger display and improved performance. It introduced new features and design elements, making it a popular choice in its time.",
+  "warranty": "1 month warranty",
+  "returnPolicy": "7 days return policy",
+  "weight": 7,
+  "dimensions": {
+   "width": 11,
+   "height": 9.1,
+   "depth": 9.67
+  },
+  "tags": [],
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "127",
+  "slug": "oppo-k1",
+  "title": "Oppo K1",
+  "brand": "Oppo",
+  "category": "smartphones",
+  "price": 83999,
+  "rating": 4.7,
+  "reviewCount": 339,
+  "stock": 55,
+  "sku": "SMA-OPP-OPP-127",
+  "barcode": "3106827888743",
+  "images": [
+   "/products/oppo-k1/1.webp",
+   "/products/oppo-k1/2.webp",
+   "/products/oppo-k1/3.webp",
+   "/products/oppo-k1/4.webp"
+  ],
+  "description": "The Oppo K1 series offers a range of smartphones with various features and specifications. Known for their stylish design and reliable performance, the Oppo K1 series caters to diverse user preferences.",
+  "warranty": "1 month warranty",
+  "returnPolicy": "30 days return policy",
+  "weight": 5,
+  "dimensions": {
+   "width": 13.89,
+   "height": 10.63,
+   "depth": 16.6
+  },
+  "tags": [
+   "new"
+  ],
+  "compareAtPrice": 102999,
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "129",
+  "slug": "realme-x",
+  "title": "Realme X",
+  "brand": "Realme",
+  "category": "smartphones",
+  "price": 83999,
+  "rating": 4.5,
+  "reviewCount": 413,
+  "stock": 12,
+  "sku": "SMA-REA-REA-129",
+  "barcode": "4948452391831",
+  "images": [
+   "/products/realme-x/1.webp",
+   "/products/realme-x/2.webp",
+   "/products/realme-x/3.webp"
+  ],
+  "description": "The Realme X is a mid-range smartphone known for its sleek design and impressive display. It offers a good balance of performance and camera capabilities for users seeking a quality device.",
+  "warranty": "1 month warranty",
+  "returnPolicy": "No return policy",
+  "weight": 4,
+  "dimensions": {
+   "width": 25.59,
+   "height": 21.42,
+   "depth": 12.75
+  },
+  "tags": [],
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "131",
+  "slug": "samsung-galaxy-s7",
+  "title": "Samsung Galaxy S7",
+  "brand": "Samsung",
+  "category": "smartphones",
+  "price": 83999,
+  "rating": 4.4,
+  "reviewCount": 87,
+  "stock": 67,
+  "sku": "SMA-SAM-SAM-131",
+  "barcode": "7557912146622",
+  "images": [
+   "/products/samsung-galaxy-s7/1.webp",
+   "/products/samsung-galaxy-s7/2.webp",
+   "/products/samsung-galaxy-s7/3.webp"
+  ],
+  "description": "The Samsung Galaxy S7 is a flagship smartphone known for its sleek design and advanced features. It features a high-resolution display, powerful camera, and robust performance.",
+  "warranty": "3 months warranty",
+  "returnPolicy": "No return policy",
+  "weight": 10,
+  "dimensions": {
+   "width": 13.55,
+   "height": 24.24,
+   "depth": 5.63
+  },
+  "tags": [],
+  "compareAtPrice": 104499,
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "135",
+  "slug": "vivo-v9",
+  "title": "Vivo V9",
+  "brand": "Vivo",
+  "category": "smartphones",
+  "price": 83999,
+  "rating": 4.5,
+  "reviewCount": 235,
+  "stock": 82,
+  "sku": "SMA-VIV-VIV-135",
+  "barcode": "4295398764784",
+  "images": [
+   "/products/vivo-v9/1.webp",
+   "/products/vivo-v9/2.webp",
+   "/products/vivo-v9/3.webp"
+  ],
+  "description": "The Vivo V9 is a smartphone known for its sleek design and emphasis on capturing high-quality selfies. It features a notch display, dual-camera setup, and a modern design.",
+  "warranty": "2 year warranty",
+  "returnPolicy": "60 days return policy",
+  "weight": 4,
+  "dimensions": {
+   "width": 19.85,
+   "height": 21.83,
+   "depth": 13.04
+  },
+  "tags": [],
+  "compareAtPrice": 101999,
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "125",
+  "slug": "oppo-a57",
+  "title": "Oppo A57",
+  "brand": "Oppo",
+  "category": "smartphones",
+  "price": 69999,
+  "rating": 4.6,
+  "reviewCount": 265,
+  "stock": 19,
+  "sku": "SMA-OPP-OPP-125",
+  "barcode": "0651223722522",
+  "images": [
+   "/products/oppo-a57/1.webp",
+   "/products/oppo-a57/2.webp",
+   "/products/oppo-a57/3.webp"
+  ],
+  "description": "The Oppo A57 is a mid-range smartphone known for its sleek design and capable features. It offers a balance of performance and affordability, making it a popular choice.",
+  "warranty": "Lifetime warranty",
+  "returnPolicy": "90 days return policy",
+  "weight": 5,
+  "dimensions": {
+   "width": 7.2,
+   "height": 10.74,
+   "depth": 23.68
+  },
+  "tags": [],
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "134",
+  "slug": "vivo-s1",
+  "title": "Vivo S1",
+  "brand": "Vivo",
+  "category": "smartphones",
+  "price": 69999,
+  "rating": 4.5,
+  "reviewCount": 198,
+  "stock": 50,
+  "sku": "SMA-VIV-VIV-134",
+  "barcode": "8575699153333",
+  "images": [
+   "/products/vivo-s1/1.webp",
+   "/products/vivo-s1/2.webp",
+   "/products/vivo-s1/3.webp"
+  ],
+  "description": "The Vivo S1 is a stylish and mid-range smartphone offering a blend of design and performance. It features a vibrant display, capable camera system, and reliable functionality.",
+  "warranty": "6 months warranty",
+  "returnPolicy": "7 days return policy",
+  "weight": 4,
+  "dimensions": {
+   "width": 14.06,
+   "height": 11.79,
+   "depth": 6.78
+  },
+  "tags": [],
+  "compareAtPrice": 77999,
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "121",
+  "slug": "iphone-5s",
+  "title": "iPhone 5s",
+  "brand": "Apple",
+  "category": "smartphones",
+  "price": 55999,
+  "rating": 4.3,
+  "reviewCount": 117,
+  "stock": 25,
+  "sku": "SMA-APP-IPH-121",
+  "barcode": "8814683940853",
+  "images": [
+   "/products/iphone-5s/1.webp",
+   "/products/iphone-5s/2.webp",
+   "/products/iphone-5s/3.webp"
+  ],
+  "description": "The iPhone 5s is a classic smartphone known for its compact design and advanced features during its release. While it's an older model, it still provides a reliable user experience.",
+  "warranty": "Lifetime warranty",
+  "returnPolicy": "60 days return policy",
+  "weight": 2,
+  "dimensions": {
+   "width": 5.29,
+   "height": 18.38,
+   "depth": 17.72
+  },
+  "tags": [],
+  "compareAtPrice": 64499,
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "128",
+  "slug": "realme-c35",
+  "title": "Realme C35",
+  "brand": "Realme",
+  "category": "smartphones",
+  "price": 41999,
+  "rating": 4.7,
+  "reviewCount": 376,
+  "stock": 48,
+  "sku": "SMA-REA-REA-128",
+  "barcode": "7825844344364",
+  "images": [
+   "/products/realme-c35/1.webp",
+   "/products/realme-c35/2.webp",
+   "/products/realme-c35/3.webp"
+  ],
+  "description": "The Realme C35 is a budget-friendly smartphone with a focus on providing essential features for everyday use. It offers a reliable performance and user-friendly experience.",
+  "warranty": "3 year warranty",
+  "returnPolicy": "90 days return policy",
+  "weight": 2,
+  "dimensions": {
+   "width": 25.28,
+   "height": 8.14,
+   "depth": 29.53
+  },
+  "tags": [
+   "new"
+  ],
+  "compareAtPrice": 49499,
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "128GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 15000
+    },
+    {
+     "label": "512GB",
+     "priceDelta": 40000
+    }
+   ]
+  }
+ },
+ {
+  "id": "78",
+  "slug": "apple-macbook-pro-14-inch-space-grey",
+  "title": "Apple MacBook Pro 14 Inch Space Grey",
+  "brand": "Apple",
+  "category": "laptops",
+  "price": 559999,
+  "rating": 4.5,
+  "reviewCount": 126,
+  "stock": 24,
+  "sku": "LAP-APP-APP-078",
+  "barcode": "5275211560367",
+  "images": [
+   "/products/apple-macbook-pro-14-inch-space-grey/1.webp",
+   "/products/apple-macbook-pro-14-inch-space-grey/2.webp",
+   "/products/apple-macbook-pro-14-inch-space-grey/3.webp"
+  ],
+  "description": "The MacBook Pro 14 Inch in Space Grey is a powerful and sleek laptop, featuring Apple's M1 Pro chip for exceptional performance and a stunning Retina display.",
+  "warranty": "3 year warranty",
+  "returnPolicy": "90 days return policy",
+  "weight": 9,
+  "dimensions": {
+   "width": 20.03,
+   "height": 9.54,
+   "depth": 14.82
+  },
+  "tags": [
+   "featured",
+   "bestseller"
+  ],
+  "options": {
+   "name": "Memory",
+   "values": [
+    {
+     "label": "16GB / 512GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "32GB / 1TB",
+     "priceDelta": 60000
+    }
+   ]
+  }
+ },
+ {
+  "id": "79",
+  "slug": "asus-zenbook-pro-dual-screen-laptop",
+  "title": "Asus Zenbook Pro Dual Screen Laptop",
+  "brand": "Asus",
+  "category": "laptops",
+  "price": 503999,
+  "rating": 4.6,
+  "reviewCount": 163,
+  "stock": 45,
+  "sku": "LAP-ASU-ASU-079",
+  "barcode": "7392988535158",
+  "images": [
+   "/products/asus-zenbook-pro-dual-screen-laptop/1.webp",
+   "/products/asus-zenbook-pro-dual-screen-laptop/2.webp",
+   "/products/asus-zenbook-pro-dual-screen-laptop/3.webp"
+  ],
+  "description": "The Asus Zenbook Pro Dual Screen Laptop is a high-performance device with dual screens, providing productivity and versatility for creative professionals.",
+  "warranty": "3 year warranty",
+  "returnPolicy": "7 days return policy",
+  "weight": 9,
+  "dimensions": {
+   "width": 16.6,
+   "height": 11.49,
+   "depth": 10.89
+  },
+  "tags": [
+   "new"
+  ],
+  "compareAtPrice": 566999,
+  "options": {
+   "name": "Memory",
+   "values": [
+    {
+     "label": "16GB / 512GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "32GB / 1TB",
+     "priceDelta": 60000
+    }
+   ]
+  }
+ },
+ {
+  "id": "82",
+  "slug": "new-dell-xps-13-9300-laptop",
+  "title": "DELL XPS 13 9300 Laptop",
+  "brand": "Dell",
+  "category": "laptops",
+  "price": 419999,
+  "rating": 4.3,
+  "reviewCount": 274,
+  "stock": 74,
+  "sku": "LAP-DEL-DEL-082",
+  "barcode": "5963805976904",
+  "images": [
+   "/products/new-dell-xps-13-9300-laptop/1.webp",
+   "/products/new-dell-xps-13-9300-laptop/2.webp",
+   "/products/new-dell-xps-13-9300-laptop/3.webp"
+  ],
+  "description": "The New DELL XPS 13 9300 Laptop is a compact and powerful device, featuring a virtually borderless InfinityEdge display and high-end performance for various tasks.",
+  "warranty": "2 year warranty",
+  "returnPolicy": "60 days return policy",
+  "weight": 2,
+  "dimensions": {
+   "width": 13.76,
+   "height": 29,
+   "depth": 21.42
+  },
+  "tags": [],
+  "compareAtPrice": 476499,
+  "options": {
+   "name": "Memory",
+   "values": [
+    {
+     "label": "16GB / 512GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "32GB / 1TB",
+     "priceDelta": 60000
+    }
+   ]
+  }
+ },
+ {
+  "id": "80",
+  "slug": "huawei-matebook-x-pro",
+  "title": "Huawei Matebook X Pro",
+  "brand": "Huawei",
+  "category": "laptops",
+  "price": 391999,
+  "rating": 4.9,
+  "reviewCount": 200,
+  "stock": 75,
+  "sku": "LAP-HUA-HUA-080",
+  "barcode": "0592296671061",
+  "images": [
+   "/products/huawei-matebook-x-pro/1.webp",
+   "/products/huawei-matebook-x-pro/2.webp",
+   "/products/huawei-matebook-x-pro/3.webp"
+  ],
+  "description": "The Huawei Matebook X Pro is a slim and stylish laptop with a high-resolution touchscreen display, offering a premium experience for users on the go.",
+  "warranty": "No warranty",
+  "returnPolicy": "60 days return policy",
+  "weight": 9,
+  "dimensions": {
+   "width": 18.21,
+   "height": 22.83,
+   "depth": 17.26
+  },
+  "tags": [
+   "new"
+  ],
+  "compareAtPrice": 432499,
+  "options": {
+   "name": "Memory",
+   "values": [
+    {
+     "label": "16GB / 512GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "32GB / 1TB",
+     "priceDelta": 60000
+    }
+   ]
+  }
+ },
+ {
+  "id": "81",
+  "slug": "lenovo-yoga-920",
+  "title": "Lenovo Yoga 920",
+  "brand": "Lenovo",
+  "category": "laptops",
+  "price": 307999,
+  "rating": 4.3,
+  "reviewCount": 237,
+  "stock": 40,
+  "sku": "LAP-LEN-LEN-081",
+  "barcode": "5506742916764",
+  "images": [
+   "/products/lenovo-yoga-920/1.webp",
+   "/products/lenovo-yoga-920/2.webp",
+   "/products/lenovo-yoga-920/3.webp"
+  ],
+  "description": "The Lenovo Yoga 920 is a 2-in-1 convertible laptop with a flexible hinge, allowing you to use it as a laptop or tablet, offering versatility and portability.",
+  "warranty": "6 months warranty",
+  "returnPolicy": "No return policy",
+  "weight": 9,
+  "dimensions": {
+   "width": 20.84,
+   "height": 22.68,
+   "depth": 17.39
+  },
+  "tags": [],
+  "options": {
+   "name": "Memory",
+   "values": [
+    {
+     "label": "16GB / 512GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "32GB / 1TB",
+     "priceDelta": 60000
+    }
+   ]
+  }
+ },
+ {
+  "id": "160",
+  "slug": "samsung-galaxy-tab-s8-plus-grey",
+  "title": "Samsung Galaxy Tab S8 Plus Grey",
+  "brand": "Samsung",
+  "category": "tablets",
+  "price": 167999,
+  "rating": 4.8,
+  "reviewCount": 360,
+  "stock": 62,
+  "sku": "TAB-SAM-SAM-160",
+  "barcode": "5021907981204",
+  "images": [
+   "/products/samsung-galaxy-tab-s8-plus-grey/1.webp",
+   "/products/samsung-galaxy-tab-s8-plus-grey/2.webp",
+   "/products/samsung-galaxy-tab-s8-plus-grey/3.webp",
+   "/products/samsung-galaxy-tab-s8-plus-grey/4.webp"
+  ],
+  "description": "The Samsung Galaxy Tab S8 Plus in Grey is a high-performance Android tablet by Samsung. With a large AMOLED display, powerful processor, and S Pen support, it's ideal for productivity and entertainment.",
+  "warranty": "3 months warranty",
+  "returnPolicy": "7 days return policy",
+  "weight": 1,
+  "dimensions": {
+   "width": 6.11,
+   "height": 25.85,
+   "depth": 26.85
+  },
+  "tags": [
+   "featured",
+   "new"
+  ],
+  "compareAtPrice": 193999,
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "64GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 25000
+    }
+   ]
+  }
+ },
+ {
+  "id": "159",
+  "slug": "ipad-mini-2021-starlight",
+  "title": "iPad Mini 2021 Starlight",
+  "brand": "Apple",
+  "category": "tablets",
+  "price": 139999,
+  "rating": 4.4,
+  "reviewCount": 323,
+  "stock": 47,
+  "sku": "TAB-APP-IPA-159",
+  "barcode": "6267995330420",
+  "images": [
+   "/products/ipad-mini-2021-starlight/1.webp",
+   "/products/ipad-mini-2021-starlight/2.webp",
+   "/products/ipad-mini-2021-starlight/3.webp",
+   "/products/ipad-mini-2021-starlight/4.webp"
+  ],
+  "description": "The iPad Mini 2021 in Starlight is a compact and powerful tablet from Apple. Featuring a stunning Retina display, powerful A-series chip, and a sleek design, it offers a premium tablet experience.",
+  "warranty": "2 year warranty",
+  "returnPolicy": "No return policy",
+  "weight": 5,
+  "dimensions": {
+   "width": 17.03,
+   "height": 5.34,
+   "depth": 29.62
+  },
+  "tags": [
+   "bestseller"
+  ],
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "64GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 25000
+    }
+   ]
+  }
+ },
+ {
+  "id": "161",
+  "slug": "samsung-galaxy-tab-white",
+  "title": "Samsung Galaxy Tab White",
+  "brand": "Samsung",
+  "category": "tablets",
+  "price": 97999,
+  "rating": 4.5,
+  "reviewCount": 397,
+  "stock": 92,
+  "sku": "TAB-SAM-SAM-161",
+  "barcode": "3477850755498",
+  "images": [
+   "/products/samsung-galaxy-tab-white/1.webp",
+   "/products/samsung-galaxy-tab-white/2.webp",
+   "/products/samsung-galaxy-tab-white/3.webp",
+   "/products/samsung-galaxy-tab-white/4.webp"
+  ],
+  "description": "The Samsung Galaxy Tab in White is a sleek and versatile Android tablet. With a vibrant display, long-lasting battery, and a range of features, it offers a great user experience for various tasks.",
+  "warranty": "3 months warranty",
+  "returnPolicy": "7 days return policy",
+  "weight": 5,
+  "dimensions": {
+   "width": 15.05,
+   "height": 5.37,
+   "depth": 11.82
+  },
+  "tags": [],
+  "compareAtPrice": 119999,
+  "options": {
+   "name": "Storage",
+   "values": [
+    {
+     "label": "64GB",
+     "priceDelta": 0
+    },
+    {
+     "label": "256GB",
+     "priceDelta": 25000
+    }
+   ]
+  }
+ },
+ {
+  "id": "101",
+  "slug": "apple-airpods-max-silver",
+  "title": "Apple AirPods Max Silver",
+  "brand": "Apple",
+  "category": "audio",
+  "price": 153999,
+  "rating": 4.5,
+  "reviewCount": 177,
+  "stock": 59,
+  "sku": "MOB-APP-APP-101",
+  "barcode": "4062176053732",
+  "images": [
+   "/products/apple-airpods-max-silver/1.webp"
+  ],
+  "description": "The Apple AirPods Max in Silver are premium over-ear headphones with high-fidelity audio, adaptive EQ, and active noise cancellation. Experience immersive sound in style.",
+  "warranty": "No warranty",
+  "returnPolicy": "No return policy",
+  "weight": 2,
+  "dimensions": {
+   "width": 24.88,
+   "height": 14.9,
+   "depth": 27.54
+  },
+  "tags": [
+   "featured",
+   "bestseller"
+  ],
+  "compareAtPrice": 178499
+ },
+ {
+  "id": "100",
+  "slug": "apple-airpods",
+  "title": "Apple Airpods",
+  "brand": "Apple",
+  "category": "audio",
+  "price": 36499,
+  "rating": 4.7,
+  "reviewCount": 140,
+  "stock": 67,
+  "sku": "MOB-APP-APP-100",
+  "barcode": "1104115683955",
+  "images": [
+   "/products/apple-airpods/1.webp",
+   "/products/apple-airpods/2.webp",
+   "/products/apple-airpods/3.webp"
+  ],
+  "description": "The Apple Airpods offer a seamless wireless audio experience. With easy pairing, high-quality sound, and Siri integration, they are perfect for on-the-go listening.",
+  "warranty": "3 year warranty",
+  "returnPolicy": "No return policy",
+  "weight": 4,
+  "dimensions": {
+   "width": 25.79,
+   "height": 18.38,
+   "depth": 11.53
+  },
+  "tags": [
+   "bestseller"
+  ],
+  "compareAtPrice": 42999
+ },
+ {
+  "id": "107",
+  "slug": "beats-flex-wireless-earphones",
+  "title": "Beats Flex Wireless Earphones",
+  "brand": "Beats",
+  "category": "audio",
+  "price": 13999,
+  "rating": 4.7,
+  "reviewCount": 399,
+  "stock": 50,
+  "sku": "MOB-BEA-BEA-107",
+  "barcode": "1741271692174",
+  "images": [
+   "/products/beats-flex-wireless-earphones/1.webp"
+  ],
+  "description": "The Beats Flex Wireless Earphones offer a comfortable and versatile audio experience. With magnetic earbuds and up to 12 hours of battery life, they are ideal for everyday use.",
+  "warranty": "1 year warranty",
+  "returnPolicy": "7 days return policy",
+  "weight": 8,
+  "dimensions": {
+   "width": 17.86,
+   "height": 25.74,
+   "depth": 23.09
+  },
+  "tags": [
+   "new"
+  ]
+ },
+ {
+  "id": "106",
+  "slug": "apple-watch-series-4-gold",
+  "title": "Apple Watch Series 4 Gold",
+  "brand": "Apple",
+  "category": "accessories",
+  "price": 97999,
+  "rating": 4.3,
+  "reviewCount": 362,
+  "stock": 33,
+  "sku": "MOB-APP-APP-106",
+  "barcode": "3921248718888",
+  "images": [
+   "/products/apple-watch-series-4-gold/1.webp",
+   "/products/apple-watch-series-4-gold/2.webp",
+   "/products/apple-watch-series-4-gold/3.webp"
+  ],
+  "description": "The Apple Watch Series 4 in Gold is a stylish and advanced smartwatch with features like heart rate monitoring, fitness tracking, and a beautiful Retina display.",
+  "warranty": "6 months warranty",
+  "returnPolicy": "No return policy",
+  "weight": 6,
+  "dimensions": {
+   "width": 27.69,
+   "height": 28.03,
+   "depth": 7.11
+  },
+  "tags": [
+   "featured",
+   "bestseller"
+  ],
+  "compareAtPrice": 111499
+ },
+ {
+  "id": "99",
+  "slug": "amazon-echo-plus",
+  "title": "Amazon Echo Plus",
+  "brand": "Amazon",
+  "category": "audio",
+  "price": 27999,
+  "rating": 4.9,
+  "reviewCount": 103,
+  "stock": 61,
+  "sku": "MOB-AMA-AMA-099",
+  "barcode": "2256117192038",
+  "images": [
+   "/products/amazon-echo-plus/1.webp",
+   "/products/amazon-echo-plus/2.webp"
+  ],
+  "description": "The Amazon Echo Plus is a smart speaker with built-in Alexa voice control. It features premium sound quality and serves as a hub for controlling smart home devices.",
+  "warranty": "6 months warranty",
+  "returnPolicy": "7 days return policy",
+  "weight": 5,
+  "dimensions": {
+   "width": 12.68,
+   "height": 15.24,
+   "depth": 27.46
+  },
+  "tags": [],
+  "compareAtPrice": 31999
+ },
+ {
+  "id": "103",
+  "slug": "apple-homepod-mini-cosmic-grey",
+  "title": "Apple HomePod Mini Cosmic Grey",
+  "brand": "Apple",
+  "category": "audio",
+  "price": 27999,
+  "rating": 4.8,
+  "reviewCount": 251,
+  "stock": 27,
+  "sku": "MOB-APP-APP-103",
+  "barcode": "6135642608024",
+  "images": [
+   "/products/apple-homepod-mini-cosmic-grey/1.webp"
+  ],
+  "description": "The Apple HomePod Mini in Cosmic Grey is a compact smart speaker that delivers impressive audio and integrates seamlessly with the Apple ecosystem for a smart home experience.",
+  "warranty": "3 months warranty",
+  "returnPolicy": "90 days return policy",
+  "weight": 10,
+  "dimensions": {
+   "width": 16.02,
+   "height": 29.2,
+   "depth": 19.81
+  },
+  "tags": [
+   "new"
+  ],
+  "compareAtPrice": 33999
+ },
+ {
+  "id": "105",
+  "slug": "apple-magsafe-battery-pack",
+  "title": "Apple MagSafe Battery Pack",
+  "brand": "Apple",
+  "category": "accessories",
+  "price": 27999,
+  "rating": 4.5,
+  "reviewCount": 325,
+  "stock": 1,
+  "sku": "MOB-APP-APP-105",
+  "barcode": "5157424897794",
+  "images": [
+   "/products/apple-magsafe-battery-pack/1.webp",
+   "/products/apple-magsafe-battery-pack/2.webp"
+  ],
+  "description": "The Apple MagSafe Battery Pack is a portable and convenient way to add extra battery life to your MagSafe-compatible iPhone. Attach it magnetically for a secure connection.",
+  "warranty": "2 year warranty",
+  "returnPolicy": "No return policy",
+  "weight": 6,
+  "dimensions": {
+   "width": 15.4,
+   "height": 11.89,
+   "depth": 19.67
+  },
+  "tags": [
+   "bestseller"
+  ],
+  "compareAtPrice": 33999
+ },
+ {
+  "id": "102",
+  "slug": "apple-airpower-wireless-charger",
+  "title": "Apple Airpower Wireless Charger",
+  "brand": "Apple",
+  "category": "accessories",
+  "price": 22499,
+  "rating": 4.5,
+  "reviewCount": 214,
+  "stock": 1,
+  "sku": "MOB-APP-APP-102",
+  "barcode": "3323662242939",
+  "images": [
+   "/products/apple-airpower-wireless-charger/1.webp"
+  ],
+  "description": "The Apple AirPower Wireless Charger provides a convenient way to charge your compatible Apple devices wirelessly. Simply place your devices on the charging mat for effortless charging.",
+  "warranty": "2 year warranty",
+  "returnPolicy": "90 days return policy",
+  "weight": 5,
+  "dimensions": {
+   "width": 25.25,
+   "height": 25.44,
+   "depth": 10.98
+  },
+  "tags": []
+ },
+ {
+  "id": "108",
+  "slug": "iphone-12-silicone-case-with-magsafe-plum",
+  "title": "iPhone 12 Silicone Case with MagSafe Plum",
+  "brand": "Apple",
+  "category": "accessories",
+  "price": 8499,
+  "rating": 4.5,
+  "reviewCount": 436,
+  "stock": 69,
+  "sku": "MOB-APP-IPH-108",
+  "barcode": "8156838251449",
+  "images": [
+   "/products/iphone-12-silicone-case-with-magsafe-plum/1.webp",
+   "/products/iphone-12-silicone-case-with-magsafe-plum/2.webp",
+   "/products/iphone-12-silicone-case-with-magsafe-plum/3.webp",
+   "/products/iphone-12-silicone-case-with-magsafe-plum/4.webp"
+  ],
+  "description": "The iPhone 12 Silicone Case with MagSafe in Plum is a stylish and protective case designed for the iPhone 12. It features MagSafe technology for easy attachment of accessories.",
+  "warranty": "3 months warranty",
+  "returnPolicy": "90 days return policy",
+  "weight": 7,
+  "dimensions": {
+   "width": 12.49,
+   "height": 11.29,
+   "depth": 23.52
+  },
+  "tags": [],
+  "compareAtPrice": 9499
+ },
+ {
+  "id": "104",
+  "slug": "apple-iphone-charger",
+  "title": "Apple iPhone Charger",
+  "brand": "Apple",
+  "category": "accessories",
+  "price": 5499,
+  "rating": 4.7,
+  "reviewCount": 288,
+  "stock": 31,
+  "sku": "MOB-APP-APP-104",
+  "barcode": "0879776541417",
+  "images": [
+   "/products/apple-iphone-charger/1.webp",
+   "/products/apple-iphone-charger/2.webp"
+  ],
+  "description": "The Apple iPhone Charger is a high-quality charger designed for fast and efficient charging of your iPhone. Ensure your device stays powered up and ready to go.",
+  "warranty": "1 year warranty",
+  "returnPolicy": "90 days return policy",
+  "weight": 1,
+  "dimensions": {
+   "width": 13.63,
+   "height": 26.25,
+   "depth": 5.95
+  },
+  "tags": [],
+  "compareAtPrice": 6999
+ },
+ {
+  "id": "109",
+  "slug": "monopod",
+  "title": "Monopod",
+  "brand": "TechGear",
+  "category": "accessories",
+  "price": 5499,
+  "rating": 4.7,
+  "reviewCount": 73,
+  "stock": 48,
+  "sku": "MOB-TEC-MON-109",
+  "barcode": "2915346477518",
+  "images": [
+   "/products/monopod/1.webp",
+   "/products/monopod/2.webp"
+  ],
+  "description": "The Monopod is a versatile camera accessory for stable and adjustable shooting. Perfect for capturing selfies, group photos, and videos with ease.",
+  "warranty": "1 year warranty",
+  "returnPolicy": "60 days return policy",
+  "weight": 10,
+  "dimensions": {
+   "width": 8.8,
+   "height": 12.93,
+   "depth": 21.1
+  },
+  "tags": []
+ },
+ {
+  "id": "110",
+  "slug": "selfie-lamp-with-iphone",
+  "title": "Selfie Lamp with iPhone",
+  "brand": "GadgetMaster",
+  "category": "accessories",
+  "price": 3999,
+  "rating": 4.5,
+  "reviewCount": 110,
+  "stock": 58,
+  "sku": "MOB-GAD-SEL-110",
+  "barcode": "4372781189895",
+  "images": [
+   "/products/selfie-lamp-with-iphone/1.webp"
+  ],
+  "description": "The Selfie Lamp with iPhone is a portable and adjustable LED light designed to enhance your selfies and video calls. Attach it to your iPhone for well-lit photos.",
+  "warranty": "Lifetime warranty",
+  "returnPolicy": "60 days return policy",
+  "weight": 10,
+  "dimensions": {
+   "width": 5.26,
+   "height": 13.84,
+   "depth": 22.83
+  },
+  "tags": [],
+  "compareAtPrice": 4999
+ },
+ {
+  "id": "111",
+  "slug": "selfie-stick-monopod",
+  "title": "Selfie Stick Monopod",
+  "brand": "SnapTech",
+  "category": "accessories",
+  "price": 3499,
+  "rating": 4.6,
+  "reviewCount": 147,
+  "stock": 11,
+  "sku": "MOB-SNA-SEL-111",
+  "barcode": "7063982050226",
+  "images": [
+   "/products/selfie-stick-monopod/1.webp"
+  ],
+  "description": "The Selfie Stick Monopod is a extendable and foldable device for capturing the perfect selfie or group photo. Compatible with smartphones and cameras.",
+  "warranty": "3 year warranty",
+  "returnPolicy": "30 days return policy",
+  "weight": 2,
+  "dimensions": {
+   "width": 24.76,
+   "height": 26.38,
+   "depth": 21.39
+  },
+  "tags": [],
+  "compareAtPrice": 4499
+ }
+]

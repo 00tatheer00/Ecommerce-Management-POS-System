@@ -1,62 +1,67 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/types";
 import { discountPercent } from "@/lib/format";
-import { ProductArt } from "./product-art";
-import { QuickAdd } from "./quick-add";
+import { CardActions, WishlistButton } from "./card-actions";
 import { Price } from "@/components/ui/price";
 import { Stars } from "@/components/ui/stars";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const off = discountPercent(product.price, product.compareAtPrice);
   const soldOut = product.stock === 0;
-  const color = product.colors[0];
+  const [first, second] = product.images;
 
   return (
-    <div className="group relative flex flex-col">
-      <div className="relative overflow-hidden rounded-xl">
-        <Link href={`/products/${product.slug}`} aria-label={product.title} tabIndex={-1}>
-          <ProductArt
-            icon={product.icon}
-            color={color.hex}
-            className="aspect-square transition-transform duration-500 group-hover:scale-[1.04]"
+    <div className="group relative flex h-full flex-col">
+      <div className="relative aspect-square overflow-hidden rounded-[20px] bg-surface">
+        <Link href={`/products/${product.slug}`} aria-label={product.title} className="absolute inset-0">
+          <Image
+            src={first}
+            alt={product.title}
+            fill
+            priority={priority}
+            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+            className={`object-contain p-[12%] transition duration-500 ease-out group-hover:scale-[1.06] ${second ? "group-hover:opacity-0" : ""}`}
           />
+          {second && (
+            <Image
+              src={second}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+              className="object-contain p-[12%] opacity-0 transition duration-500 ease-out group-hover:scale-[1.06] group-hover:opacity-100"
+            />
+          )}
         </Link>
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1.5">
+
+        <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {soldOut ? (
-            <span className="badge bg-neutral-800 text-white">Sold out</span>
-          ) : off > 0 ? (
-            <span className="badge bg-sale text-white">-{off}%</span>
-          ) : product.tags.includes("new") ? (
-            <span className="badge bg-accent text-white">New</span>
-          ) : null}
+            <span className="badge bg-ink text-white">Sold out</span>
+          ) : (
+            <>
+              {off > 0 && <span className="badge bg-sale text-white">-{off}%</span>}
+              {product.tags.includes("new") && <span className="badge bg-lime text-ink">NEW</span>}
+            </>
+          )}
         </div>
-        {!soldOut && (
-          <div className="absolute inset-x-3 bottom-3 translate-y-2 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 max-md:hidden">
-            <QuickAdd product={product} />
-          </div>
-        )}
+
+        <WishlistButton productId={product.id} className="absolute right-3 top-3" />
+        {!soldOut && <CardActions product={product} />}
       </div>
 
-      <div className="mt-3 flex flex-1 flex-col gap-1.5">
-        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-500">{product.brand}</p>
-        <h3 className="text-[15px] leading-snug">
-          <Link href={`/products/${product.slug}`} className="hover:underline underline-offset-4">
+      <div className="flex flex-1 flex-col px-1 pt-4">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{product.brand}</p>
+          <Stars rating={product.rating} count={product.reviewCount} size={12} compact />
+        </div>
+        <h3 className="mt-1.5 line-clamp-2 text-[15px] font-semibold leading-snug">
+          <Link href={`/products/${product.slug}`} className="hover:text-accent">
             {product.title}
           </Link>
         </h3>
-        <Stars rating={product.rating} count={product.reviewCount} size={12} />
-        <Price price={product.price} compareAt={product.compareAtPrice} className="mt-auto pt-1" />
-        {product.colors.length > 1 && (
-          <div className="flex gap-1.5 pt-1" aria-label={`${product.colors.length} colors`}>
-            {product.colors.map((c) => (
-              <span
-                key={c.name}
-                title={c.name}
-                className="h-3.5 w-3.5 rounded-full ring-1 ring-black/10"
-                style={{ backgroundColor: c.hex }}
-              />
-            ))}
-          </div>
+        <Price price={product.price} compareAt={product.compareAtPrice} className="mt-auto pt-2.5" />
+        {product.stock > 0 && product.stock <= 5 && (
+          <p className="mt-1.5 text-xs font-medium text-sale">Only {product.stock} left</p>
         )}
       </div>
     </div>

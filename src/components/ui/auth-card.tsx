@@ -17,7 +17,7 @@ export function AuthCard({ title, subtitle, fields, submit, footer, showForgot }
     <div className="container-page flex justify-center py-16">
       <div className="w-full max-w-md">
         <h1 className="text-center text-3xl font-semibold tracking-tight">{title}</h1>
-        <p className="mt-2 text-center text-neutral-500">{subtitle}</p>
+        <p className="mt-2 text-center text-muted">{subtitle}</p>
         <form className="mt-10 space-y-4" onSubmit={(e) => e.preventDefault()}>
           {fields.map((f) => (
             <label key={f.name} className="block text-sm">
@@ -32,7 +32,7 @@ export function AuthCard({ title, subtitle, fields, submit, footer, showForgot }
           )}
           <button type="submit" className="btn btn-dark w-full">{submit}</button>
         </form>
-        <p className="mt-8 text-center text-sm text-neutral-500">
+        <p className="mt-8 text-center text-sm text-muted">
           {footer.text}{" "}
           <Link href={footer.href} className="font-medium text-ink underline underline-offset-4">{footer.linkLabel}</Link>
         </p>

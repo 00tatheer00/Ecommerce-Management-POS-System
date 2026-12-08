@@ -13,13 +13,13 @@ function distribution(rating: number) {
 export function ReviewsSummary({ product }: { product: Product }) {
   const dist = distribution(product.rating);
   return (
-    <section id="reviews" className="mt-24 scroll-mt-28 border-t border-neutral-200 pt-16">
+    <section id="reviews" className="mt-24 scroll-mt-28 border-t border-line pt-16">
       <h2 className="section-title">Customer reviews</h2>
       <div className="mt-8 grid gap-10 md:grid-cols-[260px_1fr]">
         <div>
           <p className="text-5xl font-semibold">{product.rating.toFixed(1)}</p>
           <div className="mt-2"><Stars rating={product.rating} size={18} /></div>
-          <p className="mt-2 text-sm text-neutral-500">Based on {product.reviewCount} reviews</p>
+          <p className="mt-2 text-sm text-muted">Based on {product.reviewCount} reviews</p>
           <button type="button" className="btn btn-outline mt-6">Write a review</button>
         </div>
         <ul className="max-w-md space-y-2.5">
@@ -29,7 +29,7 @@ export function ReviewsSummary({ product }: { product: Product }) {
               <span className="h-2 flex-1 overflow-hidden rounded-full bg-neutral-200">
                 <span className="block h-full rounded-full bg-amber-400" style={{ width: `${pct}%` }} />
               </span>
-              <span className="w-10 text-right text-neutral-500">{pct}%</span>
+              <span className="w-10 text-right text-muted">{pct}%</span>
             </li>
           ))}
         </ul>

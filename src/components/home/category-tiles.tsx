@@ -1,31 +1,32 @@
+import Image from "next/image";
 import Link from "next/link";
-import { categories } from "@/lib/data";
-import { iconMap } from "@/components/product/product-art";
+import { categories, countInCategory } from "@/lib/data";
 import { SectionHeader } from "./section-header";
 
 export function CategoryTiles() {
   return (
-    <section className="container-page mt-20">
+    <section className="container-page mt-20 md:mt-28">
       <SectionHeader title="Shop by category" href="/collections/all" linkLabel="All products" />
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-5">
-        {categories.map((c) => {
-          const Icon = iconMap[c.icon];
-          return (
-            <li key={c.slug}>
-              <Link
-                href={`/collections/${c.slug}`}
-                className="group flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-2xl p-5 transition hover:shadow-[0_10px_30px_rgba(0,0,0,0.08)]"
-                style={{ backgroundColor: c.tint }}
-              >
-                <span className="text-[15px] font-semibold md:text-base">{c.title}</span>
-                <Icon
-                  className="h-14 w-14 self-end text-ink/80 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 md:h-20 md:w-20"
-                  strokeWidth={1.1}
+      <ul className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible md:px-0">
+        {categories.map((c) => (
+          <li key={c.slug} className="w-[42%] shrink-0 sm:w-[30%] md:w-auto">
+            <Link href={`/collections/${c.slug}`} className="group block">
+              <div className="relative aspect-square overflow-hidden rounded-[28px] transition duration-300 group-hover:rounded-[40px]" style={{ backgroundColor: c.tint }}>
+                <Image
+                  src={c.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 20vw, 45vw"
+                  className="object-contain p-[16%] transition duration-500 group-hover:scale-110 group-hover:-rotate-3"
                 />
-              </Link>
-            </li>
-          );
-        })}
+              </div>
+              <div className="mt-4 text-center">
+                <p className="font-bold transition group-hover:text-accent">{c.title}</p>
+                <p className="mt-0.5 text-sm text-muted">{countInCategory(c.slug)} products</p>
+              </div>
+            </Link>
+          </li>
+        ))}
       </ul>
     </section>
   );

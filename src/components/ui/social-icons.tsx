@@ -1,4 +1,4 @@
-// Simple brand-neutral social glyphs (lucide no longer ships brand logos).
+// Simple social glyphs (lucide no longer ships brand logos).
 type P = { className?: string };
 
 export const InstagramIcon = ({ className }: P) => (

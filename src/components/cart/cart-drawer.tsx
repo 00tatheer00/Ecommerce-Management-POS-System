@@ -30,9 +30,9 @@ export function CartDrawer() {
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Shopping cart">
       <div className="absolute inset-0 bg-black/40 animate-fade-in" onClick={close} />
       <aside className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-white shadow-2xl animate-slide-in-right">
-        <div className="flex items-center justify-between border-b border-neutral-200 px-6 py-5">
+        <div className="flex items-center justify-between border-b border-line px-6 py-5">
           <h2 className="text-lg font-semibold">
-            Your cart {count > 0 && <span className="font-normal text-neutral-500">({count})</span>}
+            Your cart {count > 0 && <span className="font-normal text-muted">({count})</span>}
           </h2>
           <button type="button" className="icon-btn" onClick={close} aria-label="Close cart">
             <X className="h-5 w-5" />
@@ -41,31 +41,31 @@ export function CartDrawer() {
 
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-            <span className="grid h-16 w-16 place-items-center rounded-full bg-neutral-100">
+            <span className="grid h-16 w-16 place-items-center rounded-full bg-surface">
               <ShoppingBag className="h-7 w-7 text-neutral-400" />
             </span>
             <p className="text-lg font-medium">Your cart is empty</p>
-            <p className="text-sm text-neutral-500">Looks like you haven&apos;t added anything yet.</p>
+            <p className="text-sm text-muted">Looks like you haven&apos;t added anything yet.</p>
             <Link href="/collections/all" onClick={close} className="btn btn-dark mt-2">
               Continue shopping
             </Link>
           </div>
         ) : (
           <>
-            <div className="border-b border-neutral-200 px-6 py-4">
+            <div className="border-b border-line px-6 py-4">
               <ShippingProgress subtotal={subtotal} />
             </div>
-            <ul className="flex-1 divide-y divide-neutral-100 overflow-y-auto px-6">
+            <ul className="flex-1 divide-y divide-line overflow-y-auto px-6">
               {items.map((item) => (
                 <LineItem key={item.key} item={item} onNavigate={close} />
               ))}
             </ul>
-            <div className="border-t border-neutral-200 px-6 py-5">
+            <div className="border-t border-line px-6 py-5">
               <div className="flex items-center justify-between text-base">
                 <span>Subtotal</span>
                 <span className="font-semibold tabular-nums">{formatPrice(subtotal)}</span>
               </div>
-              <p className="mt-1 text-xs text-neutral-500">Delivery calculated at checkout. Pay with Cash on Delivery.</p>
+              <p className="mt-1 text-xs text-muted">Delivery calculated at checkout. Pay with Cash on Delivery.</p>
               <Link href="/checkout" onClick={close} className="btn btn-dark mt-4 w-full">
                 Check out
               </Link>

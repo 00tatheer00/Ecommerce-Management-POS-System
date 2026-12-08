@@ -15,8 +15,7 @@ type CartState = {
   clear: () => void;
 };
 
-export const cartKey = (productId: string, color: string, option?: string) =>
-  [productId, color, option ?? ""].join("|");
+export const cartKey = (productId: string, option?: string) => [productId, option ?? ""].join("|");
 
 export const useCart = create<CartState>()(
   persist(
@@ -27,7 +26,7 @@ export const useCart = create<CartState>()(
       close: () => set({ isOpen: false }),
       add: (item) =>
         set((state) => {
-          const key = cartKey(item.productId, item.color.name, item.option);
+          const key = cartKey(item.productId, item.option);
           const existing = state.items.find((i) => i.key === key);
           if (existing) {
             return {

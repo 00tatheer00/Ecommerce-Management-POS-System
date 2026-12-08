@@ -14,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const product = getProduct(slug);
-  return product ? { title: product.title, description: product.short } : {};
+  return product ? { title: product.title, description: product.description } : {};
 }
 
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
@@ -25,7 +25,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   const category = getCollection(product.category)!;
 
   return (
-    <div className="container-page pt-8">
+    <div className="container-page pt-6">
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },

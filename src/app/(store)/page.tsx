@@ -1,17 +1,15 @@
-import { getProduct, getProductsByTag, products } from "@/lib/data";
+import { getProduct, getProductsByTag, isOnSale, products } from "@/lib/data";
 import { Hero } from "@/components/home/hero";
 import { TrustBar } from "@/components/home/trust-bar";
 import { CategoryTiles } from "@/components/home/category-tiles";
 import { ProductTabs } from "@/components/home/product-tabs";
-import { FeatureBanner } from "@/components/home/feature-banner";
+import { Bento } from "@/components/home/bento";
 import { DealOfWeek } from "@/components/home/deal-of-week";
-import { BrandStrip } from "@/components/home/brand-strip";
+import { BrandMarquee } from "@/components/home/brand-marquee";
 import { Testimonials } from "@/components/home/testimonials";
-import { Newsletter } from "@/components/home/newsletter";
+import { ProductCarousel } from "@/components/product/product-carousel";
 
 export default function HomePage() {
-  const onSale = products.filter((p) => p.compareAtPrice && p.compareAtPrice > p.price);
-
   return (
     <>
       <Hero />
@@ -19,16 +17,20 @@ export default function HomePage() {
       <CategoryTiles />
       <ProductTabs
         tabs={[
-          { label: "Best sellers", products: getProductsByTag("bestseller") },
-          { label: "New arrivals", products: getProductsByTag("new") },
-          { label: "On sale", products: onSale },
+          { label: "Best sellers", href: "/collections/best-sellers", products: getProductsByTag("bestseller") },
+          { label: "New arrivals", href: "/collections/new-arrivals", products: getProductsByTag("new") },
+          { label: "On sale", href: "/collections/sale", products: products.filter(isOnSale) },
         ]}
       />
-      <FeatureBanner />
-      <DealOfWeek product={getProduct("lumen-4k-action-camera")!} />
-      <BrandStrip />
+      <Bento />
+      <DealOfWeek product={getProduct("apple-airpods-max-silver")!} />
+      <ProductCarousel
+        title="Smartphones"
+        subtitle="Apple, Samsung, Oppo, Vivo and Realme, all with official warranty."
+        products={products.filter((p) => p.category === "smartphones")}
+      />
+      <BrandMarquee />
       <Testimonials />
-      <Newsletter />
     </>
   );
 }

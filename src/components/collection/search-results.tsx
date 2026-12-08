@@ -39,10 +39,10 @@ export function SearchResults() {
       <div className="mt-10">
         {query.trim() === "" ? (
           <div>
-            <p className="mb-4 text-sm text-neutral-500">Popular categories</p>
+            <p className="mb-4 text-sm text-muted">Popular categories</p>
             <div className="flex flex-wrap gap-2">
               {categories.map((c) => (
-                <Link key={c.slug} href={`/collections/${c.slug}`} className="rounded-full border border-neutral-300 px-4 py-2 text-sm hover:border-ink">
+                <Link key={c.slug} href={`/collections/${c.slug}`} className="rounded-full border border-line px-4 py-2 text-sm hover:border-ink">
                   {c.title}
                 </Link>
               ))}
@@ -50,15 +50,15 @@ export function SearchResults() {
           </div>
         ) : results.length > 0 ? (
           <>
-            <p className="mb-6 text-sm text-neutral-500">
+            <p className="mb-6 text-sm text-muted">
               {results.length} {results.length === 1 ? "result" : "results"} for &ldquo;{query}&rdquo;
             </p>
             <ProductGrid products={results} />
           </>
         ) : (
-          <div className="rounded-2xl bg-neutral-50 py-20 text-center">
+          <div className="rounded-2xl bg-surface py-20 text-center">
             <p className="text-lg font-medium">No results for &ldquo;{query}&rdquo;</p>
-            <p className="mt-2 text-sm text-neutral-500">Check the spelling or try a more general term.</p>
+            <p className="mt-2 text-sm text-muted">Check the spelling or try a more general term.</p>
           </div>
         )}
       </div>

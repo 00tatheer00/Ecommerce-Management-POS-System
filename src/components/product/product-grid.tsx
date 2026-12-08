@@ -6,13 +6,13 @@ export function ProductGrid({ products, columns = 4 }: { products: Product[]; co
     <ul
       className={
         columns === 4
-          ? "grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6"
-          : "grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 lg:gap-x-6"
+          ? "grid grid-cols-2 gap-x-3 gap-y-9 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4"
+          : "grid grid-cols-2 gap-x-3 gap-y-9 md:gap-x-5 xl:grid-cols-3"
       }
     >
-      {products.map((p) => (
+      {products.map((p, i) => (
         <li key={p.id}>
-          <ProductCard product={p} />
+          <ProductCard product={p} priority={i < 4} />
         </li>
       ))}
     </ul>

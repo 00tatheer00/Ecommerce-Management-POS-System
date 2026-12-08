@@ -27,9 +27,9 @@ export default function AboutPage() {
       <section className="container-page mt-16">
         <ul className="grid grid-cols-2 gap-5 md:grid-cols-4">
           {stats.map(([n, l]) => (
-            <li key={l} className="rounded-2xl bg-neutral-50 p-8 text-center">
+            <li key={l} className="rounded-2xl bg-surface p-8 text-center">
               <p className="text-3xl font-semibold md:text-4xl">{n}</p>
-              <p className="mt-2 text-sm text-neutral-500">{l}</p>
+              <p className="mt-2 text-sm text-muted">{l}</p>
             </li>
           ))}
         </ul>
