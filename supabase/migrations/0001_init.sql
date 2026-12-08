@@ -48,7 +48,8 @@ create table if not exists customers (
   created_at timestamptz not null default now()
 );
 
-create sequence if not exists order_number_seq start 1001;
+-- Starts after the sample order numbers that the seed script inserts.
+create sequence if not exists order_number_seq start 5001;
 
 create table if not exists orders (
   id uuid primary key default gen_random_uuid(),
@@ -172,3 +173,24 @@ end;
 $$;
 
 revoke all on function place_order(jsonb) from public, anon, authenticated;
+
+-- Adds or removes stock (manual adjustments from the admin panel) and records the movement.
+create or replace function adjust_stock(p_product_id text, p_delta int, p_reason text default 'adjustment')
+returns int
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_stock int;
+begin
+  update products set stock = greatest(0, stock + p_delta), updated_at = now()
+    where id = p_product_id
+    returning stock into v_stock;
+  if not found then raise exception 'Product % not found', p_product_id; end if;
+  insert into stock_movements (product_id, delta, reason) values (p_product_id, p_delta, p_reason);
+  return v_stock;
+end;
+$$;
+
+revoke all on function adjust_stock(text, int, text) from public, anon, authenticated;

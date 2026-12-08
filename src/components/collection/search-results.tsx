@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { categories, searchProducts } from "@/lib/data";
+import { useProducts } from "@/components/store-data";
 import { ProductGrid } from "@/components/product/product-grid";
 
 export function SearchResults() {
@@ -12,7 +13,8 @@ export function SearchResults() {
   const router = useRouter();
   const initial = params.get("q") ?? "";
   const [query, setQuery] = useState(initial);
-  const results = searchProducts(query);
+  const products = useProducts();
+  const results = searchProducts(products, query);
 
   return (
     <>

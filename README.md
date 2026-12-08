@@ -13,7 +13,7 @@ A full-stack e-commerce store, admin dashboard and POS system built with **Next.
 - Checkout: Cash on Delivery only, order confirmation
 - Search, login/register (UI only), About, Contact + FAQ, 404
 
-**Phase 2 (done): admin panel** at `/admin` (UI with sample data, saved in the browser):
+**Phase 2 (done): admin panel** at `/admin`:
 
 - Dashboard: revenue, orders, average order value, customers (7 / 30 days vs previous period), daily revenue chart (online vs POS), sales by channel and category, recent orders, top products, low stock
 - Orders: status tabs, search, channel filter, pagination; order page with status steps, items, customer and address
@@ -21,7 +21,18 @@ A full-stack e-commerce store, admin dashboard and POS system built with **Next.
 - Inventory: stock adjust (+/−) shared by online store and POS
 - Customers and store settings
 
-**Next phases:** Supabase (schema, auth, real data) → POS (online) → PWA.
+**Phase 3 (in progress): Supabase.** Products, orders, customers, stock and settings live in Supabase.
+The storefront reads a cached catalog that admin saves invalidate at once; checkout places COD orders through
+`place_order()`, which checks prices and deducts stock atomically. Until the database is set up, the storefront
+falls back to `src/lib/catalog.json` and the admin panel shows a "Database not connected" notice.
+
+Set up the database once:
+
+1. Supabase → SQL Editor → paste and run `supabase/migrations/0001_init.sql`.
+2. Copy `.env.example` to `.env.local` and fill in `SUPABASE_URL` and `SUPABASE_SECRET_KEY`.
+3. `npm run db:seed` (adds categories, the 37 products, settings and sample orders).
+
+**Next phases:** Supabase Auth (admin/cashier roles) → POS (online) → PWA.
 
 ## Run it
 

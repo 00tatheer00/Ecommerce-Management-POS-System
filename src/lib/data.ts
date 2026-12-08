@@ -2,11 +2,10 @@ import type { Category, Product } from "./types";
 import catalog from "./catalog.json";
 
 /**
- * Product catalog for the frontend phase.
- * Source: real electronics listings from the free DummyJSON dataset, with photos saved in /public/products.
- * Prices converted to PKR. In the next phase this data moves into Supabase.
+ * Static catalog data and pure helpers. The live product list comes from Supabase (see ./catalog.ts);
+ * this JSON is the seed data and the fallback used when the database isn't reachable.
  */
-export const products = catalog as Product[];
+export const seedProducts = catalog as Product[];
 
 export const categories: Category[] = [
   { slug: "smartphones", title: "Smartphones", description: "Flagships, mid-rangers and everything between.", image: "/products/iphone-13-pro/3.webp", tint: "#e9eefb" },
@@ -24,11 +23,7 @@ export const smartCollections = [
   { slug: "sale", title: "Sale", description: "Big savings on top gadgets, while stock lasts." },
 ];
 
-export const brands = [...new Set(products.map((p) => p.brand))].sort();
-
-export function getProduct(slug: string) {
-  return products.find((p) => p.slug === slug);
-}
+export const getBrands = (products: Product[]) => [...new Set(products.map((p) => p.brand))].sort();
 
 export function getCollection(slug: string) {
   return categories.find((c) => c.slug === slug) ?? smartCollections.find((c) => c.slug === slug);
@@ -38,7 +33,7 @@ export function isOnSale(p: Product) {
   return p.compareAtPrice !== undefined && p.compareAtPrice > p.price;
 }
 
-export function getCollectionProducts(slug: string) {
+export function getCollectionProducts(products: Product[], slug: string) {
   switch (slug) {
     case "all":
       return products;
@@ -53,21 +48,21 @@ export function getCollectionProducts(slug: string) {
   }
 }
 
-export function countInCategory(slug: string) {
+export function countInCategory(products: Product[], slug: string) {
   return products.filter((p) => p.category === slug).length;
 }
 
-export function getProductsByTag(tag: Product["tags"][number]) {
+export function getProductsByTag(products: Product[], tag: Product["tags"][number]) {
   return products.filter((p) => p.tags.includes(tag));
 }
 
-export function getRelated(product: Product, count = 4) {
+export function getRelated(products: Product[], product: Product, count = 4) {
   const same = products.filter((p) => p.category === product.category && p.id !== product.id);
   const others = products.filter((p) => p.category !== product.category && p.tags.includes("bestseller"));
   return [...same, ...others].slice(0, count);
 }
 
-export function searchProducts(query: string) {
+export function searchProducts(products: Product[], query: string) {
   const q = query.trim().toLowerCase();
   if (!q) return [];
   return products.filter((p) =>

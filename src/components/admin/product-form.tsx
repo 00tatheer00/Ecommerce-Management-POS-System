@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ImagePlus, X } from "lucide-react";
-import { useAdmin, useAdminHydrated } from "@/store/admin";
+import { useAdmin } from "./admin-data";
 import { categories } from "@/lib/data";
 import type { Product } from "@/lib/types";
 import { Card, CardHeader } from "./ui";
@@ -34,19 +34,14 @@ const empty: Product = {
 const slugify = (s: string) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export function ProductForm({ id }: { id?: string }) {
-  const hydrated = useAdminHydrated();
-  // Edits start from the saved product, so wait until saved data has loaded.
-  if (!hydrated) return <div className="h-96 animate-pulse rounded-[20px] bg-white" />;
-  return <ProductFormFields id={id} />;
-}
-
-function ProductFormFields({ id }: { id?: string }) {
   const router = useRouter();
   const existing = useAdmin((s) => (id ? s.products.find((p) => p.id === id) : undefined));
   const save = useAdmin((s) => s.saveProduct);
   const [p, setP] = useState<Product>(existing ?? empty);
   const [imageUrl, setImageUrl] = useState("");
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, startSaving] = useTransition();
 
   if (id && !existing) {
     return (
@@ -68,9 +63,13 @@ function ProductFormFields({ id }: { id?: string }) {
       slug: p.slug || slugify(p.title),
       compareAtPrice: p.compareAtPrice && p.compareAtPrice > p.price ? p.compareAtPrice : undefined,
     };
-    save(product);
-    if (!id) router.push("/admin/products");
-    else setSaved(true);
+    setError(null);
+    startSaving(async () => {
+      const result = await save(product);
+      if (result.error) return setError(result.error);
+      if (!id) router.push("/admin/products");
+      else setSaved(true);
+    });
   };
 
   return (
@@ -79,11 +78,12 @@ function ProductFormFields({ id }: { id?: string }) {
       <div className="mb-6 mt-3 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl font-extrabold tracking-[-0.03em] md:text-3xl">{id ? p.title || "Edit product" : "Add product"}</h1>
         <div className="flex items-center gap-3">
-          {saved && <span className="text-sm font-semibold text-emerald-700">Saved ✓</span>}
+          {saved && <span className="text-sm font-semibold text-emerald-700">Saved ✓ Live on the store</span>}
           <Link href="/admin/products" className="btn btn-outline h-10 px-5 text-sm">Cancel</Link>
-          <button type="submit" className="btn btn-dark h-10 px-5 text-sm">Save product</button>
+          <button type="submit" disabled={saving} className="btn btn-dark h-10 px-5 text-sm disabled:opacity-60">{saving ? "Saving…" : "Save product"}</button>
         </div>
       </div>
+      {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>}
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-4">
@@ -106,7 +106,7 @@ function ProductFormFields({ id }: { id?: string }) {
           </Card>
 
           <Card>
-            <CardHeader title="Images" subtitle="Image upload goes to Supabase Storage in the next phase. For now, paste an image path or URL." />
+            <CardHeader title="Images" subtitle="Paste an image path or URL. Direct uploads to Supabase Storage come next." />
             <div className="p-5 md:p-6">
               <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
                 {p.images.map((src) => (

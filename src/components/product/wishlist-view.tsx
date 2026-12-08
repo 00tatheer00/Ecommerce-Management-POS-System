@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { Heart } from "lucide-react";
-import { products } from "@/lib/data";
+import { useProducts } from "@/components/store-data";
 import { useWishlist } from "@/store/wishlist";
 import { useHydrated } from "@/lib/use-hydrated";
 import { ProductGrid } from "./product-grid";
 
 export function WishlistView() {
   const hydrated = useHydrated();
+  const products = useProducts();
   const ids = useWishlist((s) => s.ids);
 
   if (!hydrated) return <div className="mt-10 h-64 animate-pulse rounded-3xl bg-surface" />;

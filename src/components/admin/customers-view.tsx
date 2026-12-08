@@ -2,14 +2,14 @@
 
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { useAdmin } from "@/store/admin";
-import { customers } from "@/lib/admin/mock";
+import { useAdmin } from "./admin-data";
 import { counted } from "@/lib/admin/metrics";
 import { formatDate, formatPrice } from "@/lib/admin/format";
 import { Card, PageHeader } from "./ui";
 
 export function CustomersView() {
   const orders = useAdmin((s) => s.orders);
+  const customers = useAdmin((s) => s.customers);
   const [q, setQ] = useState("");
 
   const rows = useMemo(() => {
@@ -21,7 +21,7 @@ export function CustomersView() {
       })
       .filter((c) => `${c.name} ${c.email} ${c.phone} ${c.city}`.toLowerCase().includes(q.trim().toLowerCase()))
       .sort((a, b) => b.spent - a.spent);
-  }, [orders, q]);
+  }, [orders, customers, q]);
 
   return (
     <>

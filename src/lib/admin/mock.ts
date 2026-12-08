@@ -1,4 +1,4 @@
-import { products } from "@/lib/data";
+import { seedProducts as products } from "../data";
 import type { Customer, Order, OrderStatus } from "./types";
 
 /**

@@ -4,13 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Check, Mail, MapPin, Phone, Printer } from "lucide-react";
 import clsx from "clsx";
-import { useAdmin } from "@/store/admin";
-import { customers } from "@/lib/admin/mock";
+import { useAdmin } from "./admin-data";
 import { formatDateTime, formatPrice, onlineFlow, statusMeta } from "@/lib/admin/format";
 import { Card, CardHeader, ChannelBadge, StatusBadge } from "./ui";
 
 export function OrderDetail({ id }: { id: string }) {
   const order = useAdmin((s) => s.orders.find((o) => o.id === id));
+  const customers = useAdmin((s) => s.customers);
   const setStatus = useAdmin((s) => s.setOrderStatus);
 
   if (!order) {

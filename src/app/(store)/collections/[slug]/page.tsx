@@ -6,6 +6,7 @@ import clsx from "clsx";
 import { categories, getCollection, getCollectionProducts, smartCollections } from "@/lib/data";
 import { CollectionView } from "@/components/collection/collection-view";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { getProducts } from "@/lib/catalog";
 
 export function generateStaticParams() {
   return [...smartCollections, ...categories].map((c) => ({ slug: c.slug }));
@@ -22,7 +23,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
   const collection = getCollection(slug);
   if (!collection) notFound();
 
-  const products = getCollectionProducts(slug);
+  const products = getCollectionProducts(await getProducts(), slug);
   const category = categories.find((c) => c.slug === slug);
   const tint = category?.tint ?? "#f4f4f2";
   const image = category?.image ?? products[0]?.images[0] ?? "/products/iphone-13-pro/1.webp";

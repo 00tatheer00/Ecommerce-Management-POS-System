@@ -1,24 +1,22 @@
 "use client";
 
-import { useState } from "react";
-import { RotateCcw } from "lucide-react";
-import { useAdmin, useAdminHydrated } from "@/store/admin";
+import { useState, useTransition } from "react";
+import { useAdmin } from "./admin-data";
 import type { StoreSettings } from "@/lib/admin/types";
 import { Card, CardHeader, PageHeader } from "./ui";
 
 export function SettingsForm() {
-  const hydrated = useAdminHydrated();
   const stored = useAdmin((s) => s.settings);
-  // Wait for saved values, and start a fresh form whenever they change (e.g. after a reset).
-  if (!hydrated) return <div className="h-96 animate-pulse rounded-[20px] bg-white" />;
+  // Start a fresh form whenever the saved values change.
   return <SettingsFields key={JSON.stringify(stored)} stored={stored} />;
 }
 
 function SettingsFields({ stored }: { stored: StoreSettings }) {
   const save = useAdmin((s) => s.saveSettings);
-  const reset = useAdmin((s) => s.reset);
   const [form, setForm] = useState<StoreSettings>(stored);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, startSaving] = useTransition();
 
   const field = (key: keyof StoreSettings, label: string, type: "text" | "number" = "text") => (
     <label className="block text-sm">
@@ -33,14 +31,25 @@ function SettingsFields({ stored }: { stored: StoreSettings }) {
   );
 
   return (
-    <form onSubmit={(e) => { e.preventDefault(); save(form); setSaved(true); }}>
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        setError(null);
+        startSaving(async () => {
+          const result = await save(form);
+          if (result.error) setError(result.error);
+          else setSaved(true);
+        });
+      }}
+    >
       <PageHeader
         title="Settings"
         subtitle="Store details, delivery fees and stock alerts."
         actions={
           <>
             {saved && <span className="self-center text-sm font-semibold text-emerald-700">Saved ✓</span>}
-            <button type="submit" className="btn btn-dark h-10 px-5 text-sm">Save changes</button>
+            {error && <span role="alert" className="self-center text-sm font-semibold text-red-700">{error}</span>}
+            <button type="submit" disabled={saving} className="btn btn-dark h-10 px-5 text-sm disabled:opacity-60">{saving ? "Saving…" : "Save changes"}</button>
           </>
         }
       />
@@ -65,14 +74,6 @@ function SettingsFields({ stored }: { stored: StoreSettings }) {
         <Card>
           <CardHeader title="Inventory alerts" />
           <div className="grid gap-4 p-5 sm:grid-cols-3 md:p-6">{field("lowStockThreshold", "Low stock at or below", "number")}</div>
-        </Card>
-        <Card>
-          <CardHeader title="Demo data" subtitle="Admin changes are saved in this browser until Supabase is connected." />
-          <div className="p-5 md:p-6">
-            <button type="button" onClick={() => confirm("Reset all products, orders and settings to the sample data?") && reset()} className="btn btn-outline h-10 px-5 text-sm">
-              <RotateCcw className="h-4 w-4" /> Reset sample data
-            </button>
-          </div>
         </Card>
       </div>
     </form>

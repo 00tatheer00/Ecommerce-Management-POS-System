@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { brands } from "@/lib/data";
+import { getBrands } from "@/lib/data";
+import type { Product } from "@/lib/types";
 
-export function BrandMarquee() {
+export function BrandMarquee({ products }: { products: Product[] }) {
+  const brands = getBrands(products);
   const row = [...brands, ...brands];
   return (
     <section className="mt-24 overflow-hidden border-y border-line py-8 md:mt-32">

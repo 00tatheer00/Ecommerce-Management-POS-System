@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { Minus, Plus, Search } from "lucide-react";
 import clsx from "clsx";
-import { useAdmin } from "@/store/admin";
+import { useAdmin } from "./admin-data";
 import { Card, PageHeader } from "./ui";
 
 export function InventoryView() {

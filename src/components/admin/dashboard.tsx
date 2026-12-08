@@ -5,9 +5,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AlertTriangle, ArrowDownRight, ArrowRight, ArrowUpRight, Banknote, Package, ShoppingCart, Users } from "lucide-react";
 import clsx from "clsx";
-import { useAdmin } from "@/store/admin";
+import { useAdmin } from "./admin-data";
 import { byCategory, change, dailyRevenue, inRange, summarize, topProducts } from "@/lib/admin/metrics";
-import { customers } from "@/lib/admin/mock";
 import { formatDateTime, formatPrice } from "@/lib/admin/format";
 import { Card, CardHeader, ChannelBadge, PageHeader, Segmented, StatusBadge } from "./ui";
 import { CategoryBars, ChannelSplit, RevenueChart } from "./charts";
@@ -16,14 +15,16 @@ type Range = "7" | "30";
 
 export function Dashboard() {
   const orders = useAdmin((s) => s.orders);
+  const customers = useAdmin((s) => s.customers);
+  const asOf = useAdmin((s) => s.now);
   const products = useAdmin((s) => s.products);
   const lowStockThreshold = useAdmin((s) => s.settings.lowStockThreshold);
   const [range, setRange] = useState<Range>("30");
   const days = Number(range);
 
   const m = useMemo(() => {
-    const current = inRange(orders, days);
-    const previous = inRange(orders, days, days);
+    const current = inRange(orders, asOf, days);
+    const previous = inRange(orders, asOf, days, days);
     const now = summarize(current);
     const before = summarize(previous);
     const split = summarize(current.filter((o) => o.channel === "online")).revenue;
@@ -33,13 +34,13 @@ export function Dashboard() {
       current,
       online: split,
       pos: now.revenue - split,
-      daily: dailyRevenue(orders, days),
+      daily: dailyRevenue(orders, asOf, days),
       categories: byCategory(current, products),
       top: topProducts(current),
       customers: new Set(current.map((o) => o.customerId).filter(Boolean)).size,
       customersBefore: new Set(previous.map((o) => o.customerId).filter(Boolean)).size,
     };
-  }, [orders, products, days]);
+  }, [orders, products, days, asOf]);
 
   const lowStock = products.filter((p) => p.stock <= lowStockThreshold).sort((a, b) => a.stock - b.stock);
   const pending = orders.filter((o) => o.status === "pending");

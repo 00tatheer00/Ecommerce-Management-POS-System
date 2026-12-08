@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Pencil, Plus, Search, Trash2 } from "lucide-react";
 import clsx from "clsx";
-import { useAdmin } from "@/store/admin";
+import { useAdmin } from "./admin-data";
 import { categories } from "@/lib/data";
 import { formatPrice } from "@/lib/admin/format";
 import { Card, PageHeader } from "./ui";

@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { categories, countInCategory } from "@/lib/data";
+import type { Product } from "@/lib/types";
 import { SectionHeader } from "./section-header";
 
-export function CategoryTiles() {
+export function CategoryTiles({ products }: { products: Product[] }) {
   return (
     <section className="container-page mt-20 md:mt-28">
       <SectionHeader title="Shop by category" href="/collections/all" linkLabel="All products" />
@@ -22,7 +23,7 @@ export function CategoryTiles() {
               </div>
               <div className="mt-4 text-center">
                 <p className="font-bold transition group-hover:text-accent">{c.title}</p>
-                <p className="mt-0.5 text-sm text-muted">{countInCategory(c.slug)} products</p>
+                <p className="mt-0.5 text-sm text-muted">{countInCategory(products, c.slug)} products</p>
               </div>
             </Link>
           </li>

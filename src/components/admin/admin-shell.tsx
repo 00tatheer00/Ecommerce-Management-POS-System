@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useState } from "react";
 import {
   Boxes,
   ExternalLink,
@@ -17,7 +17,7 @@ import {
   X,
 } from "lucide-react";
 import clsx from "clsx";
-import { useAdmin } from "@/store/admin";
+import { useAdmin } from "./admin-data";
 import { logout } from "@/app/admin/login/actions";
 import { Logo } from "@/components/layout/logo";
 
@@ -32,11 +32,6 @@ const nav = [
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
-
-  // Load saved admin data from localStorage after the first render (keeps hydration consistent).
-  useEffect(() => {
-    useAdmin.persist.rehydrate();
-  }, []);
 
   return (
     <div className="min-h-screen bg-[#f6f6f4] lg:grid lg:grid-cols-[256px_1fr]">

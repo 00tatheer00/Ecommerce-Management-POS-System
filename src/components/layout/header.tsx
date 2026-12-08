@@ -6,7 +6,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Banknote, ChevronRight, Heart, LayoutGrid, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import clsx from "clsx";
-import { categories, countInCategory, products } from "@/lib/data";
+import { categories, countInCategory } from "@/lib/data";
+import { useProducts } from "@/components/store-data";
 import { formatPrice } from "@/lib/format";
 import { useCart, selectCount, selectSubtotal } from "@/store/cart";
 import { useWishlist } from "@/store/wishlist";
@@ -123,6 +124,7 @@ export function Header() {
 
 function SearchBox({ className }: { className?: string }) {
   const router = useRouter();
+  const products = useProducts();
   const [q, setQ] = useState("");
   const [focused, setFocused] = useState(false);
   const term = q.trim().toLowerCase();
@@ -174,6 +176,7 @@ function SearchBox({ className }: { className?: string }) {
 }
 
 function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
+  const products = useProducts();
   return (
     <div className="absolute inset-x-0 top-full border-t border-line bg-white shadow-[0_30px_60px_rgba(0,0,0,0.10)] animate-fade-in">
       <div className="container-page grid grid-cols-[1fr_360px] gap-10 py-8">
@@ -190,7 +193,7 @@ function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
                 </span>
                 <span className="flex-1">
                   <span className="block font-semibold">{c.title}</span>
-                  <span className="block text-xs text-muted">{countInCategory(c.slug)} products</span>
+                  <span className="block text-xs text-muted">{countInCategory(products, c.slug)} products</span>
                 </span>
                 <ChevronRight className="h-4 w-4 text-muted transition group-hover:translate-x-1 group-hover:text-ink" />
               </Link>

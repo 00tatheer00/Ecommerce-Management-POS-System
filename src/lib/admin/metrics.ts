@@ -1,6 +1,5 @@
 import type { Order } from "./types";
 import type { Product } from "@/lib/types";
-import { TODAY } from "./mock";
 
 const DAY = 86400000;
 const PKT = 5 * 3600000; // Pakistan is UTC+5, no DST
@@ -8,8 +7,9 @@ const PKT = 5 * 3600000; // Pakistan is UTC+5, no DST
 /** Day index in Pakistan time, so "today" matches the shop's calendar. */
 const dayKey = (t: number) => Math.floor((t + PKT) / DAY);
 
-export function inRange(orders: Order[], days: number, offsetDays = 0) {
-  const end = dayKey(TODAY.getTime()) - offsetDays;
+/** `now` comes from the server (AdminData.now) so server and browser render the same numbers. */
+export function inRange(orders: Order[], now: number, days: number, offsetDays = 0) {
+  const end = dayKey(now) - offsetDays;
   const start = end - days + 1;
   return orders.filter((o) => {
     const k = dayKey(new Date(o.createdAt).getTime());
@@ -31,8 +31,8 @@ export function change(current: number, previous: number) {
   return ((current - previous) / previous) * 100;
 }
 
-export function dailyRevenue(orders: Order[], days: number) {
-  const end = dayKey(TODAY.getTime());
+export function dailyRevenue(orders: Order[], now: number, days: number) {
+  const end = dayKey(now);
   const buckets = Array.from({ length: days }, (_, i) => {
     const key = end - days + 1 + i;
     return { date: new Date(key * DAY - PKT + 12 * 3600000).toISOString(), online: 0, pos: 0 };

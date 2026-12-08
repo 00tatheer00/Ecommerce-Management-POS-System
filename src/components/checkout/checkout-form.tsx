@@ -9,6 +9,7 @@ import { useHydrated } from "@/lib/use-hydrated";
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, formatPrice } from "@/lib/format";
 import type { CartItem } from "@/lib/types";
 import Image from "next/image";
+import { placeOrder } from "@/app/checkout/actions";
 
 const cities = ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Peshawar", "Quetta", "Hyderabad", "Sialkot"];
 
@@ -27,6 +28,7 @@ export function CheckoutForm() {
   const [method, setMethod] = useState<(typeof methods)[number]["id"]>("standard");
   const [placed, setPlaced] = useState<PlacedOrder | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const selected = methods.find((m) => m.id === method)!;
   const shipping = method === "standard" && subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : selected.fee;
@@ -45,26 +47,26 @@ export function CheckoutForm() {
     );
   }
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
+    const field = (name: string) => String(data.get(name) ?? "");
     setSubmitting(true);
-    // Next phase: this becomes a Server Action that inserts into Supabase `orders` and deducts stock.
-    setTimeout(() => {
-      const order: PlacedOrder = {
-        number: `VX-${Math.floor(100000 + Math.random() * 900000)}`,
-        email: String(data.get("email")),
-        city: String(data.get("city")),
-        total,
-        items,
-      };
-      const history = JSON.parse(localStorage.getItem("voltix-orders") ?? "[]");
-      localStorage.setItem("voltix-orders", JSON.stringify([{ ...order, createdAt: new Date().toISOString(), status: "pending", payment: "cod" }, ...history]));
-      clear();
-      setPlaced(order);
-      setSubmitting(false);
-      window.scrollTo({ top: 0 });
-    }, 700);
+    setError(null);
+    const result = await placeOrder({
+      email: field("email"),
+      phone: field("phone"),
+      name: `${field("firstName")} ${field("lastName")}`.trim(),
+      address: [field("address"), field("address2"), field("postal")].filter(Boolean).join(", "),
+      city: field("city"),
+      method,
+      items: items.map((i) => ({ productId: i.productId, option: i.option, quantity: i.quantity })),
+    });
+    setSubmitting(false);
+    if ("error" in result) return setError(result.error);
+    clear();
+    setPlaced({ number: result.number, email: field("email"), city: field("city"), total: result.total, items });
+    window.scrollTo({ top: 0 });
   };
 
   return (
@@ -131,6 +133,7 @@ export function CheckoutForm() {
           </div>
         </Step>
 
+        {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>}
         <button type="submit" disabled={submitting} className="btn btn-dark mt-2 h-14 w-full text-base">
           {submitting ? "Placing order…" : `Complete order · ${formatPrice(total)}`}
         </button>

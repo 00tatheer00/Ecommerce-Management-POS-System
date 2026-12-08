@@ -5,8 +5,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import clsx from "clsx";
-import { useAdmin } from "@/store/admin";
-import { customers } from "@/lib/admin/mock";
+import { useAdmin } from "./admin-data";
 import { formatDateTime, formatPrice } from "@/lib/admin/format";
 import type { OrderStatus } from "@/lib/admin/types";
 import { Card, ChannelBadge, PageHeader, StatusBadge } from "./ui";
@@ -25,6 +24,7 @@ const PAGE = 15;
 export function OrdersList() {
   const params = useSearchParams();
   const orders = useAdmin((s) => s.orders);
+  const customers = useAdmin((s) => s.customers);
   const initial = (params.get("status") as OrderStatus | null) ?? "all";
   const [status, setStatus] = useState<OrderStatus | "all">(tabs.some((t) => t.value === initial) ? initial : "all");
   const [channel, setChannel] = useState<"all" | "online" | "pos">("all");
@@ -35,13 +35,14 @@ export function OrdersList() {
 
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase();
+    const nameOf = (id: string | null) => customers.find((c) => c.id === id)?.name ?? "Walk-in customer";
     return orders.filter(
       (o) =>
         (status === "all" || o.status === status) &&
         (channel === "all" || o.channel === channel) &&
-        (!term || o.number.toLowerCase().includes(term) || name(o.customerId).toLowerCase().includes(term)),
+        (!term || o.number.toLowerCase().includes(term) || nameOf(o.customerId).toLowerCase().includes(term)),
     );
-  }, [orders, status, channel, q]);
+  }, [orders, customers, status, channel, q]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE));
   const current = Math.min(page, pages - 1);
